@@ -3,5 +3,6 @@
   "framework": null,
   "installCommand": "npm ci --legacy-peer-deps",
   "buildCommand": "npm run build && cp dist/portafolio/browser/index.csr.html dist/portafolio/browser/404.html",
-  "outputDirectory": "dist/portafolio/browser"
+  "outputDirectory": "dist/portafolio/browser",
+  "routes": [{ "handle": "filesystem" }, { "src": "/.*", "status": 404, "dest": "/404.html" }]
 }
