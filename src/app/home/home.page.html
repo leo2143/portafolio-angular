@@ -1,0 +1,129 @@
+@if (mode.casual()) {
+  <app-manga-cover [total]="total()" />
+} @else {
+  <section class="opening">
+    <div class="wrap">
+      <h1><app-stage-name [name]="profile().name" /></h1>
+      <p class="lead role">Desarrollador full stack, hoy en ingeniería de IA para bancos.</p>
+    </div>
+  </section>
+}
+
+@if (!projects()) {
+  <div class="wrap page"><app-load-error /></div>
+} @else if (featured().length) {
+  @if (mode.casual()) {
+    <section class="wrap episodes">
+      <h2 class="widen">Lo que programé</h2>
+      <app-project-panels [projects]="featured()" />
+      <p>
+        <a class="button" routerLink="/proyectos">Ver los {{ total() }} proyectos</a>
+      </p>
+    </section>
+  } @else {
+    <app-project-wheel [projects]="featured()">
+      <a routerLink="/proyectos">Ver los {{ total() }} proyectos</a>
+    </app-project-wheel>
+  }
+}
+
+<section class="band light" id="sobre-mi">
+  <div class="wrap about">
+    <div>
+      <h2 class="widen">Sobre mí</h2>
+      @for (paragraph of mode.casual() ? profile().casualAbout : profile().about; track paragraph) {
+        <p class="lead">{{ paragraph }}</p>
+      }
+    </div>
+    @if (photo(); as photo) {
+      <img
+        class="photo"
+        [src]="photo.src"
+        [alt]="photo.alt"
+        [width]="photo.width"
+        [height]="photo.height"
+      />
+    }
+  </div>
+</section>
+
+@if (mode.casual()) {
+  <app-hobbies [profile]="profile()" />
+}
+
+<section class="band" id="tecnologias">
+  <div class="wrap block">
+    <h2 class="widen">Con qué construyo</h2>
+    <app-strengths [strengths]="profile().strengths" />
+    <p><a routerLink="/proyectos">Buscar proyectos por tecnología</a></p>
+  </div>
+</section>
+
+@if (!mode.casual()) {
+  <section class="band light" id="formacion">
+    <div class="wrap block">
+      <h2 class="widen">Recorrido</h2>
+      <div class="path">
+        <div>
+          <h3>Experiencia</h3>
+          <ul>
+            @for (job of profile().experience; track job.role) {
+              <li>
+                <h4>{{ job.role }}</h4>
+                <p class="when">{{ job.place }}, {{ job.period }}</p>
+                <p>{{ job.text }}</p>
+              </li>
+            }
+          </ul>
+        </div>
+        <div>
+          <h3>Formación</h3>
+          <ul>
+            @for (study of profile().studies; track study.title) {
+              <li>
+                <h4>{{ study.title }}</h4>
+                <p class="when">{{ study.place }}, {{ study.period }}</p>
+              </li>
+            }
+          </ul>
+          <details>
+            <summary>Ver {{ profile().courses.length }} cursos terminados</summary>
+            <ul class="courses">
+              @for (course of profile().courses; track course.title) {
+                <li>
+                  {{ course.title }} <span>{{ course.place }}</span>
+                </li>
+              }
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="band tint" id="contacto">
+  <div class="wrap block contact">
+    <div [class.panel]="mode.casual()">
+      @if (mode.casual()) {
+        <div class="art thumbs-up"></div>
+      }
+      <h2 class="widen">{{ mode.casual() ? 'Escríbeme' : 'Contacto' }}</h2>
+      <dl>
+        @for (channel of contact(); track channel.label) {
+          <div>
+            <dt>{{ channel.label }}</dt>
+            <dd>
+              <a
+                [href]="channel.url"
+                [attr.target]="channel.url?.startsWith('http') ? '_blank' : null"
+                rel="noopener"
+                >{{ channel.text }}</a
+              >
+            </dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </div>
+</section>

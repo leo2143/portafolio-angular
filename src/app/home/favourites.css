@@ -1,0 +1,126 @@
+:host {
+  --rise: clamp(1.8rem, 3.5vw, 3.5rem);
+  display: block;
+  margin-top: calc(-1 * var(--rise));
+}
+/* Its top edge follows the slope that ends the panel above. */
+article {
+  --t: var(--rise);
+  --fill: var(--cream);
+  display: grid;
+  gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
+  padding: calc(var(--rise) + 2rem) clamp(1.25rem, 4vw, 4rem) clamp(1.75rem, 3.5vw, 3.25rem);
+}
+h3 {
+  font-size: clamp(1.4rem, 2.8vw, 2.6rem);
+  font-stretch: 110%;
+}
+ul {
+  margin: 0.7rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+ul:last-child {
+  margin-bottom: 0;
+}
+li {
+  border-bottom: 2px solid var(--ink);
+}
+button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  font-weight: 850;
+  font-stretch: 75%;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: font-stretch 0.45s var(--spin);
+}
+button:hover,
+button[aria-pressed='true'] {
+  font-stretch: 85%;
+}
+button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--cream);
+}
+button:focus-visible {
+  outline-offset: -5px;
+}
+button[aria-pressed='true']:focus-visible {
+  outline-color: var(--gold);
+}
+
+/* A wide frame, a narrow one and the credit, all on the same axis. */
+.view {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  align-content: center;
+  scroll-margin-block: calc(var(--bar) + 0.75rem) 0.75rem;
+}
+.frame:first-child,
+iframe {
+  width: min(100%, 32rem);
+  aspect-ratio: 16 / 9;
+}
+.frame + .frame {
+  width: min(60%, 15rem);
+  aspect-ratio: 0.68;
+}
+iframe {
+  border: 5px solid var(--ink);
+  background: var(--ink);
+}
+p {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+strong {
+  font-size: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  article {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  /* Both frames share a slanted gutter and the same height. */
+  .view {
+    --lean: 2.5rem;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 0.6rem 0;
+  }
+  .frame:first-child {
+    --r: var(--lean);
+    width: auto;
+    aspect-ratio: 1.45;
+  }
+  .frame + .frame {
+    --l: var(--lean);
+    width: auto;
+    margin-left: calc(0.7rem - var(--lean));
+    aspect-ratio: auto;
+  }
+  iframe {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 0.2rem 1rem;
+    align-items: baseline;
+    text-align: left;
+  }
+}

@@ -1,0 +1,46 @@
+<div class="floor"></div>
+
+<div
+  class="stage"
+  (pointerdown)="grab($event)"
+  (pointermove)="drag($event)"
+  (pointerup)="drop($event)"
+  (pointercancel)="drop($event)"
+>
+  <div #drum class="drum" aria-hidden="true">
+    @for (project of cards(); track $index) {
+      <div
+        class="card"
+        [style.--card]="$index"
+        [style.--case]="project.color"
+        [style.--case-ink]="ink(project)"
+        [style.view-transition-name]="$index === front() ? 'cover-' + project.slug : null"
+        (click)="choose($index)"
+      >
+        <app-project-poster [project]="project" />
+      </div>
+    }
+  </div>
+</div>
+
+<div class="caption">
+  <div aria-live="polite">
+    @for (project of [current()]; track project.slug) {
+      <h2>{{ project.title }}</h2>
+    }
+  </div>
+  <button type="button" aria-label="Proyecto anterior" (click)="move(-1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg>
+  </button>
+  <button type="button" aria-label="Proyecto siguiente" (click)="move(1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg>
+  </button>
+  <a
+    class="button"
+    [routerLink]="['/proyectos', current().slug]"
+    [attr.aria-label]="'Abrir ' + current().title"
+    >Abrir</a
+  >
+</div>
+
+<p class="more"><ng-content /></p>

@@ -1,0 +1,28 @@
+<header class="wrap">
+  <a
+    class="brand"
+    routerLink="/"
+    [attr.aria-label]="mode.casual() ? 'Soulsito, inicio' : 'Leonardo Orellana, inicio'"
+  >
+    @if (mode.casual()) {
+      <img src="/soulsito/icon.webp" alt="" width="256" height="256" class="mark" />
+      <img src="/soulsito/wordmark.webp" alt="" width="640" height="390" class="wordmark" />
+    } @else {
+      <img src="/favicon.svg" alt="" width="64" height="64" class="mark" />
+      <span class="name" [class.away]="nameless()">Leonardo Orellana</span>
+    }
+  </a>
+  <nav aria-label="Principal">
+    <a routerLink="/proyectos" routerLinkActive="current" ariaCurrentWhenActive="page">Proyectos</a>
+    @for (section of sections(); track section.id) {
+      <a
+        routerLink="/"
+        [fragment]="section.id"
+        [class.current]="reading() === section.id"
+        [attr.aria-current]="reading() === section.id ? 'location' : null"
+        >{{ section.label }}</a
+      >
+    }
+  </nav>
+  <app-mode-switch />
+</header>

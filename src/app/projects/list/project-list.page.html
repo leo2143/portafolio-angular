@@ -1,0 +1,123 @@
+<div class="page">
+  <div class="wrap">
+    <h1>{{ mode.casual() ? 'Todo lo que hice' : 'Proyectos' }}</h1>
+
+    @if (projects()) {
+      <div class="filters">
+        <nav aria-label="Filtrar por tipo">
+          <a
+            routerLink="."
+            [queryParams]="{ tipo: null, pagina: null }"
+            queryParamsHandling="merge"
+            [attr.aria-current]="tipo() ? null : 'true'"
+            >Todos {{ total() }}</a
+          >
+          @for (kind of kinds(); track kind.name) {
+            <a
+              routerLink="."
+              [queryParams]="{ tipo: kind.name, pagina: null }"
+              queryParamsHandling="merge"
+              [attr.aria-current]="tipo() === kind.name ? 'true' : null"
+              >{{ kind.name }} {{ kind.count }}</a
+            >
+          }
+        </nav>
+        <label>
+          Tecnología
+          <select #select (change)="filterByTechnology(select.value)">
+            <option value="" [selected]="!tecnologia()">Todas</option>
+            @for (technology of technologies(); track technology.name) {
+              <option [value]="technology.name" [selected]="tecnologia() === technology.name">
+                {{ technology.name }}
+              </option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <p class="visually-hidden" role="status">{{ range() }}</p>
+    } @else {
+      <app-load-error />
+    }
+  </div>
+
+  @if (visible().length) {
+    <div class="stage">
+      <ul #list tabindex="-1">
+        @for (project of visible(); track project.slug) {
+          <li
+            [class.shown]="project === shown()"
+            [style.--case]="project.color"
+            [style.--case-ink]="ink(project)"
+            (mouseenter)="pointed.set(project.slug)"
+            (focusin)="pointed.set(project.slug)"
+          >
+            <div class="wrap row">
+              <app-project-poster class="cover" [project]="project" [lazy]="$index > 1" />
+              <h2>
+                <a [routerLink]="['/proyectos', project.slug]">{{ project.title }}</a>
+              </h2>
+              <p>{{ (mode.casual() && project.casualSummary) || project.summary }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+      <div class="wrap window" aria-hidden="true">
+        @for (project of [shown()!]; track project.slug) {
+          <app-project-poster
+            [project]="project"
+            [style.--case]="project.color"
+            [style.--case-ink]="ink(project)"
+            [style.view-transition-name]="'cover-' + project.slug"
+          />
+        }
+      </div>
+    </div>
+    @if (pages().length > 1) {
+      <nav class="wrap pager" aria-label="Páginas de proyectos">
+        <p aria-hidden="true">{{ range() }}</p>
+        @if (page().number > 1) {
+          <a
+            routerLink="."
+            [queryParams]="{ pagina: page().number > 2 ? page().number - 1 : null }"
+            queryParamsHandling="merge"
+            rel="prev"
+            (click)="list.focus({ preventScroll: true })"
+            >Anteriores</a
+          >
+        }
+        @for (number of pages(); track number) {
+          <a
+            class="number"
+            routerLink="."
+            [queryParams]="{ pagina: number > 1 ? number : null }"
+            queryParamsHandling="merge"
+            [attr.aria-current]="number === page().number ? 'page' : null"
+            [attr.aria-label]="'Página ' + number"
+            (click)="list.focus({ preventScroll: true })"
+            >{{ number }}</a
+          >
+        }
+        @if (page().number < page().count) {
+          <a
+            class="next"
+            routerLink="."
+            [queryParams]="{ pagina: page().number + 1 }"
+            queryParamsHandling="merge"
+            rel="next"
+            (click)="list.focus({ preventScroll: true })"
+            >Siguientes</a
+          >
+        }
+      </nav>
+    }
+  } @else if (projects()) {
+    <div class="wrap empty">
+      @if (mode.casual()) {
+        <img src="/soulsito/box.webp" alt="" width="325" height="275" />
+      }
+      <p>Ningún proyecto combina esos dos filtros.</p>
+      <a class="button" routerLink="." [queryParams]="{}">Quitar los filtros</a>
+    </div>
+  }
+</div>

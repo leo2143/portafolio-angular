@@ -1,0 +1,828 @@
+[
+  {
+    "slug": "nuri-task",
+    "title": "Nuri Task",
+    "summary": "App de metas y tareas con un compañero que anima a seguir. Tiene app web instalable, API propia y landing.",
+    "casualSummary": "Una nutria que te recuerda tus metas y no te regaña cuando fallas.",
+    "kind": "App web",
+    "color": "#003844",
+    "ink": "#f7f6f2",
+    "year": 2025,
+    "featured": true,
+    "stack": ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB", "PWA"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Usar la app",
+        "url": "https://nuri-task-app.vercel.app"
+      },
+      {
+        "type": "site",
+        "label": "Ver la página de presentación",
+        "url": "https://nuri-task-landing.vercel.app"
+      },
+      {
+        "type": "code",
+        "label": "Código: app",
+        "url": "https://github.com/leo2143/nuri-task-app"
+      },
+      {
+        "type": "code",
+        "label": "Código: API",
+        "url": "https://github.com/leo2143/nuri-task-api"
+      },
+      {
+        "type": "code",
+        "label": "Código: presentación",
+        "url": "https://github.com/leo2143/nuri-task-landing"
+      }
+    ],
+    "cover": {
+      "src": "/projects/nuri-task/cover.png",
+      "alt": "Logotipo de Nuri Task",
+      "background": "#75bdc9",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/nuri-task/bienvenida.jpg",
+        "alt": "Bienvenida de la app, con Nuri de cuerpo entero",
+        "width": 786,
+        "height": 1704
+      },
+      {
+        "src": "/projects/nuri-task/inicio.jpg",
+        "alt": "Inicio con el mensaje de Nuri y el avance de cada meta",
+        "width": 786,
+        "height": 1704
+      },
+      {
+        "src": "/projects/nuri-task/meta.jpg",
+        "alt": "Detalle de una meta con su avance, sus tareas y submetas",
+        "width": 786,
+        "height": 1704
+      },
+      {
+        "src": "/projects/nuri-task/metricas.jpg",
+        "alt": "Métricas: racha actual, mejor racha, tareas y metas cumplidas",
+        "width": 786,
+        "height": 1704
+      },
+      {
+        "src": "/projects/nuri-task/notificaciones.jpg",
+        "alt": "Notificaciones de tareas por vencer, rachas y logros",
+        "width": 786,
+        "height": 1704
+      },
+      {
+        "src": "/projects/nuri-task/home.jpg",
+        "alt": "Portada de la landing de Nuri Task: la nutria Nuri junto a un teléfono",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/nuri-task/landing-2.jpg",
+        "alt": "Sección de la landing sobre tener muchas tareas y poco tiempo",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "sections": [
+      {
+        "heading": "La idea",
+        "paragraphs": [
+          "Nuri Task parte de que una meta se abandona más por falta de motivación que por falta de disciplina. Por eso cada paso lo acompaña Nuri, una nutria que celebra los avances y no castiga los días malos."
+        ]
+      },
+      {
+        "heading": "Qué se puede hacer",
+        "items": [
+          "Crear metas con submetas, pausarlas y retomarlas.",
+          "Vincular tareas a una meta y ver cómo avanza sola al completarlas.",
+          "Desbloquear logros y mantener rachas.",
+          "Armar un moodboard con imágenes propias.",
+          "Recibir notificaciones dentro de la app y push.",
+          "Pasar a premium con MercadoPago."
+        ]
+      },
+      {
+        "heading": "Cómo está hecha",
+        "paragraphs": [
+          "La app es React con TypeScript, se instala como PWA y guarda en caché lo necesario para abrir sin conexión.",
+          "La API es Express sobre MongoDB, organizada en capas. La sesión viaja en una cookie HttpOnly con JWT y se puede entrar con Google. Los avisos de vencimientos y rachas salen de tareas programadas."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "star-wars",
+    "title": "Star Wars Archive",
+    "summary": "Challenge técnico: una API en Java y un frontend en Angular para consultar personajes, películas y naves.",
+    "casualSummary": "El archivo de la galaxia, con login para que no entre cualquier sith.",
+    "kind": "App web",
+    "color": "#f2c230",
+    "year": 2026,
+    "featured": true,
+    "theme": "Star Wars",
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "Angular",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "links": [
+      {
+        "type": "site",
+        "label": "Usar la app",
+        "url": "https://star-wars-web.onrender.com"
+      },
+      {
+        "type": "docs",
+        "label": "Probar la API",
+        "url": "https://star-wars-api-sgro.onrender.com/swagger-ui/index.html"
+      },
+      {
+        "type": "code",
+        "label": "Código: API",
+        "url": "https://github.com/leo2143/star-wars-api"
+      },
+      {
+        "type": "code",
+        "label": "Código: app",
+        "url": "https://github.com/leo2143/star-wars-web"
+      }
+    ],
+    "cover": {
+      "src": "/projects/star-wars/cover.jpg",
+      "alt": "Ilustración de una estación espacial esférica sobre fondo amarillo",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/star-wars/home.jpg",
+        "alt": "Pantalla de acceso de Star Wars Archive sobre fondo oscuro",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/star-wars/mobile.jpg",
+        "alt": "La pantalla de acceso en un teléfono",
+        "width": 780,
+        "height": 1688
+      }
+    ],
+    "sections": [
+      {
+        "heading": "El desafío",
+        "paragraphs": [
+          "Había que integrarse con swapi.tech, listar personas, películas, naves y vehículos con paginación y filtros, mostrar el detalle con sus relaciones y proteger todo con JWT."
+        ]
+      },
+      {
+        "heading": "Cómo lo resolví",
+        "paragraphs": [
+          "El filtrado, el orden y la paginación están escritos una sola vez en un núcleo común. Cada recurso aporta solo lo que lo diferencia, así que sumar uno nuevo no obliga a tocar los anteriores.",
+          "El frontend usa Angular 21 con signals. Un interceptor renueva la sesión cuando vence el token y repite la petición original una sola vez."
+        ]
+      },
+      {
+        "heading": "Para probarlo",
+        "paragraphs": [
+          "El registro es público. Los servicios están en un plan gratuito que se duerme sin tráfico, así que la primera carga puede tardar cerca de un minuto."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "puente-papel",
+    "title": "Puente Papel",
+    "summary": "Tienda y blog de libros y material didáctico para el desarrollo del lenguaje y la comunicación.",
+    "casualSummary": "Libros con pictogramas y una tienda para que lleguen a destino.",
+    "kind": "E-commerce",
+    "color": "#f0a35e",
+    "year": 2025,
+    "featured": true,
+    "stack": ["Laravel", "PHP", "MySQL", "Tailwind CSS", "GSAP"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Ver la página de enlaces",
+        "url": "https://puente-papel-linktree.vercel.app"
+      },
+      {
+        "type": "code",
+        "label": "Código: tienda",
+        "url": "https://github.com/leo2143/puente-papel"
+      },
+      {
+        "type": "code",
+        "label": "Código: página de enlaces",
+        "url": "https://github.com/leo2143/puente-papel-linktree"
+      }
+    ],
+    "cover": {
+      "src": "/projects/puente-papel/cover.jpg",
+      "alt": "Logo de Puente Papel: círculos de colores superpuestos",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/puente-papel/linktree.jpg",
+        "alt": "Página de enlaces de Puente Papel con su logo y accesos a Instagram, contacto y tienda",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "sections": [
+      {
+        "heading": "De qué se trata",
+        "paragraphs": [
+          "Puente Papel ofrece libros y material adaptado a distintas necesidades lectoras y comunicativas, con pictogramas y apoyos visuales."
+        ]
+      },
+      {
+        "heading": "Qué incluye la tienda",
+        "items": [
+          "Catálogo de productos y carrito.",
+          "Pago con MercadoPago y verificación de la firma de cada notificación.",
+          "Blog sobre desarrollo del lenguaje.",
+          "Panel para administrar productos, usuarios y artículos."
+        ]
+      },
+      {
+        "heading": "Los enlaces",
+        "paragraphs": [
+          "Aparte de la tienda hice una página corta que reúne Instagram, contacto y tienda. Es la que está publicada."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "poke-nfts",
+    "title": "PokeNfts",
+    "summary": "One page de una tienda ficticia de arte digital de Pokémon.",
+    "casualSummary": "Pikachu a $500. Precio de amigo.",
+    "kind": "Sitio web",
+    "color": "#7cc3a1",
+    "year": 2024,
+    "featured": true,
+    "theme": "Pokémon",
+    "stack": ["JavaScript", "Bootstrap", "HTML", "CSS"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Ver el sitio web",
+        "url": "https://poke-nfts-seven.vercel.app"
+      },
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/pokeNfts"
+      }
+    ],
+    "cover": {
+      "src": "/projects/poke-nfts/cover.jpg",
+      "alt": "Emblema de PokeNfts: una pokébola con forma de cursor",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/poke-nfts/home.jpg",
+        "alt": "Portada de PokeNfts con un carrusel sobre fondo verde",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/poke-nfts/section-3.jpg",
+        "alt": "Grilla de productos con Pikachu, Blastoise y Bulbasaur",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/poke-nfts/section-2.jpg",
+        "alt": "Sección de filosofía con un Pikachu pintor",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "sections": [
+      {
+        "heading": "El proyecto",
+        "paragraphs": [
+          "Una tienda de una sola página hecha con Bootstrap: carrusel, presentación de artistas, productos con filtro por categoría, carrito y preguntas frecuentes."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "terry-store",
+    "title": "Terry Store",
+    "summary": "Tienda ficticia ambientada en Zelda: Breath of the Wild, con interfaz inspirada en las piedras sheikah.",
+    "casualSummary": "Compra tu equipo antes de ir a buscar a Ganon.",
+    "kind": "E-commerce",
+    "color": "#1c6f80",
+    "year": 2025,
+    "featured": true,
+    "theme": "The Legend of Zelda",
+    "stack": ["PHP", "HTML", "CSS", "Bootstrap"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Entrar a la tienda",
+        "url": "https://terry-store.infinityfreeapp.com"
+      },
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/terry-store"
+      }
+    ],
+    "cover": {
+      "src": "/projects/terry-store/cover.jpg",
+      "alt": "Logo de Terry Store: un medallón verde con la Espada Maestra",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/terry-store/home.jpg",
+        "alt": "Inicio de la tienda, con Terry y su puesto ambulante",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/terry-store/catalog.jpg",
+        "alt": "Catálogo completo, con los escudos de madera, soldado y caballero",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/terry-store/product.jpg",
+        "alt": "Detalle del escudo de caballero, con precio en rupias y botón para agregarlo al carrito",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/terry-store/mobile.jpg",
+        "alt": "El catálogo visto en un teléfono",
+        "width": 780,
+        "height": 1688
+      }
+    ],
+    "sections": [
+      {
+        "heading": "El proyecto",
+        "paragraphs": [
+          "Lo hice para la materia Programación II. Menús, iconos, tipografías y colores toman la estética de las piedras sheikah del juego."
+        ]
+      },
+      {
+        "heading": "Qué incluye",
+        "items": [
+          "Catálogo de equipamiento con detalle de cada producto.",
+          "Carrito y proceso de compra.",
+          "Panel de usuario y administración.",
+          "Formulario de contacto procesado en PHP."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "block-app",
+    "title": "Block App",
+    "summary": "App Android que mide cuánto se usa cada aplicación y, más adelante, la bloqueará al pasar el límite.",
+    "casualSummary": "Una app para dejar de mirar otras apps.",
+    "kind": "App móvil",
+    "color": "#8f9cd6",
+    "year": 2026,
+    "status": "En desarrollo",
+    "stack": ["Kotlin", "Jetpack Compose", "Hilt"],
+    "links": [
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/block-app"
+      }
+    ],
+    "cover": {
+      "src": "/projects/block-app/cover.jpg",
+      "alt": "Ilustración de un candado cuyo cuerpo es un reloj",
+      "width": 1600,
+      "height": 1000
+    },
+    "sections": [
+      {
+        "heading": "La idea",
+        "paragraphs": [
+          "Se elige una app, se define cuántos minutos por día y, al llegar al límite, queda bloqueada una hora o más. Después el ciclo vuelve a empezar."
+        ]
+      },
+      {
+        "heading": "En qué estado está",
+        "paragraphs": [
+          "La primera fase está hecha: muestra los minutos de uso de hoy de cada app instalada. Todavía no bloquea."
+        ],
+        "items": [
+          "Medir el uso de hoy: hecho.",
+          "Configurar los bloqueos: pendiente.",
+          "Bloquear con el servicio de accesibilidad: pendiente.",
+          "Grupos de apps y avisos: pendiente."
+        ]
+      },
+      {
+        "heading": "Cómo está hecha",
+        "paragraphs": [
+          "Usa arquitectura hexagonal en un solo módulo. El dominio es Kotlin puro, sin nada de Android, y un test falla si alguien rompe esa regla."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "music-taste",
+    "title": "Music Taste",
+    "summary": "Red social para compartir música: publicaciones, perfiles, comentarios y me gusta.",
+    "casualSummary": "Una red social donde lo único que se discute es música.",
+    "kind": "App web",
+    "color": "#6b46c9",
+    "year": 2025,
+    "theme": "Música",
+    "stack": ["Vue", "TypeScript", "Supabase", "Tailwind CSS"],
+    "links": [
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/nusic-taste"
+      }
+    ],
+    "cover": {
+      "src": "/projects/music-taste/cover.jpg",
+      "alt": "Ilustración de un vinilo con un corazón en el centro",
+      "width": 1600,
+      "height": 1000
+    },
+    "sections": [
+      {
+        "heading": "Qué se puede hacer",
+        "items": [
+          "Registrarse y publicar canciones o artistas.",
+          "Comentar y dar me gusta.",
+          "Ver el perfil de otras personas y editar el propio.",
+          "Administrar usuarios desde un panel."
+        ]
+      },
+      {
+        "heading": "Cómo está hecha",
+        "paragraphs": [
+          "Es una SPA en Vue 3 con Composition API y TypeScript. Supabase se encarga de la base Postgres, la autenticación y las actualizaciones en tiempo real."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pokemon-tcg-creator",
+    "title": "El laboratorio del Profesor Stein",
+    "summary": "Creador de cartas de Pokémon TCG: se completa un formulario y la carta se arma sola.",
+    "casualSummary": "Por si alguna vez quisiste ser una carta de Pokémon.",
+    "kind": "App web",
+    "color": "#f2a530",
+    "year": 2025,
+    "theme": "Pokémon",
+    "stack": ["Vue", "JavaScript", "Bootstrap"],
+    "links": [
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/poke-tcg-creator"
+      }
+    ],
+    "cover": {
+      "src": "/projects/poke-tcg/cover.jpg",
+      "alt": "Ilustración de dos cartas, la de adelante con un matraz",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/poke-tcg/home.jpg",
+        "alt": "Portada de El laboratorio del Profesor Stein",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/poke-tcg/create-card.jpg",
+        "alt": "Formulario para crear una carta con nombre, tipo, poder y estadísticas",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/poke-tcg/home-2.jpg",
+        "alt": "Sección que explica qué es Pokémon TCG",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Cómo funciona",
+        "paragraphs": [
+          "Se elige nombre, tipo, poder especial, estadísticas e imagen. El tipo cambia el fondo de la carta y cada creación queda guardada en un historial dentro del navegador."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "elden-ring",
+    "title": "Elden Ring Fan Web",
+    "summary": "Sitio fan sobre Elden Ring con historia, clases y personajes del juego.",
+    "casualSummary": "Un sitio sobre el juego donde morir es parte del tutorial.",
+    "kind": "Sitio web",
+    "color": "#c79a3a",
+    "year": 2024,
+    "theme": "Elden Ring",
+    "stack": ["HTML", "CSS"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Ver el sitio web",
+        "url": "https://elden-ring-fan-web.vercel.app"
+      },
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/Elden-Ring-Fan-web"
+      }
+    ],
+    "cover": {
+      "src": "/projects/elden-ring/cover.jpg",
+      "alt": "El círculo de Elden dibujado con chispas doradas",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/elden-ring/home.jpg",
+        "alt": "Portada del sitio con la figura de Márika y el texto Bienvenido",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/elden-ring/section-2.jpg",
+        "alt": "Introducción al juego sobre el Círculo de Elden",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/elden-ring/section-3.jpg",
+        "alt": "Página de historia con texto sobre un paisaje de las Tierras Intermedias",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "sections": [
+      {
+        "heading": "El proyecto",
+        "paragraphs": [
+          "Son seis páginas que comparten encabezado, navegación y pie: introducción, características, historia, clases, los Sinluz y otros juegos. El trabajo estuvo puesto en el HTML semántico y en llevar el clima del juego a la web."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pokemon-api",
+    "title": "Pokémon API",
+    "summary": "API REST para consultar y cargar pokémon, tipos, movimientos y todas sus formas de evolucionar.",
+    "casualSummary": "La Pokédex, pero en JSON.",
+    "kind": "API",
+    "color": "#c8323c",
+    "year": 2024,
+    "theme": "Pokémon",
+    "stack": ["Java", "Spring Boot", "MySQL", "Docker", "AWS"],
+    "links": [
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/pokemon-Api"
+      }
+    ],
+    "cover": {
+      "src": "/projects/pokemon-api/cover.jpg",
+      "alt": "Ilustración de una pokébola entre llaves de código",
+      "width": 1600,
+      "height": 1000
+    },
+    "sections": [
+      {
+        "heading": "Qué resuelve",
+        "paragraphs": [
+          "Modela los datos de un pokémon con sus relaciones: estadísticas, tipos, movimientos y evoluciones por nivel, por piedra o por forma."
+        ]
+      },
+      {
+        "heading": "Cómo está hecha",
+        "paragraphs": [
+          "Java 21 con Spring Boot y JPA sobre MySQL. Los DTO se generan con MapStruct y los endpoints quedan documentados con OpenAPI.",
+          "El repositorio incluye una guía y scripts para desplegarla con Docker en una instancia EC2 de AWS, detrás de Nginx."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "nintendo-switch",
+    "title": "Nintendo Switch OLED",
+    "summary": "One page de presentación de la consola Nintendo Switch OLED.",
+    "casualSummary": "Una excusa para mirar una Switch durante horas.",
+    "kind": "Sitio web",
+    "color": "#d8000f",
+    "year": 2024,
+    "theme": "Nintendo Switch",
+    "stack": ["HTML", "CSS"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Ver el sitio web",
+        "url": "https://nintendo-switch-landing-page-leonardo-s-projects-7266c83f.vercel.app/"
+      },
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/Nintendo-Switch-one-page"
+      }
+    ],
+    "cover": {
+      "src": "/projects/nintendo-switch/cover.jpg",
+      "alt": "Logo de Nintendo Switch en blanco sobre negro",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/nintendo-switch/home.jpg",
+        "alt": "Portada roja con la consola Nintendo Switch OLED",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/nintendo-switch/section-3.jpg",
+        "alt": "Tarjetas con las características de la consola",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/nintendo-switch/section-2.jpg",
+        "alt": "Tráiler de la consola incrustado en la página",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "sections": [
+      {
+        "heading": "El proyecto",
+        "paragraphs": [
+          "Una página de producto que recorre las características, los modos de juego, los Joy-Con y los juegos de la consola."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "batatabit",
+    "title": "Batatabit",
+    "summary": "Landing de una empresa ficticia que compara precios de criptomonedas.",
+    "casualSummary": "Mi landing sobre criptomonedas y batatas.",
+    "kind": "Sitio web",
+    "color": "#f7931a",
+    "year": 2023,
+    "stack": ["HTML", "CSS"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Ver el sitio web",
+        "url": "https://65e902ad76bd4a76448c0e35--batatabit-v1.netlify.app/"
+      },
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/batatabit"
+      }
+    ],
+    "cover": {
+      "src": "/projects/batatabit/cover.jpg",
+      "alt": "La batata del logo de Batatabit sobre un degradado naranja",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/batatabit/home.jpg",
+        "alt": "Portada de Batatabit con degradado naranja y el símbolo de Bitcoin",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/batatabit/section-2.jpg",
+        "alt": "Lista de beneficios del producto sobre fondo oscuro",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "src": "/projects/batatabit/section-3.jpg",
+        "alt": "Sección de planes con precio anual",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "sections": [
+      {
+        "heading": "El proyecto",
+        "paragraphs": ["Una landing en HTML y CSS con tablas de precios, beneficios y planes."]
+      }
+    ]
+  },
+  {
+    "slug": "pwa-todo-list",
+    "title": "PWA Todo List",
+    "summary": "Lista de tareas que se instala como app y funciona sin conexión.",
+    "casualSummary": "Anota tus pendientes aunque se corte internet.",
+    "kind": "App web",
+    "color": "#143d47",
+    "year": 2025,
+    "stack": ["JavaScript", "PWA", "HTML", "CSS"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Usar la app",
+        "url": "https://pwa-todo-list-two.vercel.app"
+      },
+      {
+        "type": "code",
+        "label": "Código en GitHub",
+        "url": "https://github.com/leo2143/PwaTodoList"
+      }
+    ],
+    "cover": {
+      "src": "/projects/pwa-todo-list/cover.jpg",
+      "alt": "Ícono de la app: una casilla marcada entre nubes",
+      "width": 1600,
+      "height": 1000
+    },
+    "gallery": [
+      {
+        "src": "/projects/pwa-todo-list/home.jpg",
+        "alt": "Pantalla principal con el botón para agregar una tarea",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "sections": [
+      {
+        "heading": "El proyecto",
+        "paragraphs": [
+          "Trabajo práctico de la materia Aplicaciones Web Progresivas. Permite agregar, completar y borrar tareas.",
+          "Un service worker guarda los archivos en caché para que abra sin conexión, y el manifiesto permite instalarla en el teléfono."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cinesfera",
+    "title": "Cinesfera",
+    "summary": "Diseño y prototipo de una app para comprar y alquilar películas.",
+    "casualSummary": "Un videoclub de bolsillo, dibujado en Figma.",
+    "kind": "Diseño",
+    "color": "#12394a",
+    "theme": "Cine",
+    "stack": ["Figma"],
+    "links": [
+      {
+        "type": "site",
+        "label": "Probar el prototipo",
+        "url": "https://www.figma.com/proto/Vhv3to94uwiVxq6yXIZ9R3/Cinesfera?node-id=1-11109&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A12923&show-proto-sidebar=1"
+      },
+      {
+        "type": "design",
+        "label": "Diseño en Figma",
+        "url": "https://www.figma.com/design/Vhv3to94uwiVxq6yXIZ9R3/Cinesfera?node-id=0-1"
+      }
+    ],
+    "cover": {
+      "src": "/projects/cinesfera/cover.jpg",
+      "alt": "Isotipo de Cinesfera: órbitas alrededor de un punto",
+      "width": 1600,
+      "height": 1000
+    },
+    "sections": [
+      {
+        "heading": "El proyecto",
+        "paragraphs": [
+          "Una app móvil para comprar y alquilar películas, diseñada en Figma. El prototipo es navegable."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,112 @@
+section {
+  --rise: clamp(1.8rem, 3.5vw, 3.5rem);
+  display: grid;
+  gap: 0.9rem 0.8rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+h2 {
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+}
+h3 {
+  font-size: clamp(1.4rem, 2.8vw, 2.6rem);
+  font-stretch: 110%;
+}
+p {
+  max-width: 34ch;
+  margin: 0.7rem 0 1.1rem;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* The illustration leaves its left side empty for the text. */
+.channel {
+  --b: var(--rise);
+  padding: 1.75rem 1.4rem 74%;
+}
+.channel .art {
+  background: #97a5cf url('/soulsito/peeking.webp') right bottom / 100% auto no-repeat;
+}
+.channel h3 img {
+  width: min(62%, 330px);
+  height: auto;
+}
+
+.music {
+  display: grid;
+  align-items: end;
+  min-height: clamp(420px, 44vw, 640px);
+}
+/* Keeps the horns in the frame. */
+.music .art img {
+  object-position: top;
+}
+.note {
+  width: min(100% - 1.5rem, 25rem);
+  padding: 1.1rem 1.3rem 1.3rem;
+  border: 5px solid var(--ink);
+  background: var(--cream);
+}
+
+.sport {
+  --fill: var(--moss, #8fae76);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.4rem, 5vw, 5rem);
+}
+.sport .art {
+  background-image: radial-gradient(#a5c28d 28%, transparent 30%);
+  background-size: 14px 14px;
+}
+.sport p {
+  margin-bottom: 0;
+}
+svg {
+  flex: none;
+  width: clamp(120px, 16vw, 230px);
+}
+.sport:hover svg {
+  animation: bounce 0.9s;
+}
+@keyframes bounce {
+  0%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  35% {
+    transform: translateY(-34%) rotate(80deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  70% {
+    transform: rotate(160deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  85% {
+    transform: translateY(-9%) rotate(180deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+}
+
+@media (min-width: 900px) {
+  .channel {
+    display: grid;
+    align-items: center;
+    aspect-ratio: 16 / 7.4;
+    padding: 2rem 60% 4rem clamp(2rem, 4vw, 4rem);
+  }
+  .channel .art {
+    background-size: cover;
+    background-position: right 70%;
+  }
+  .channel h3 img {
+    width: 100%;
+  }
+}
+@media (max-width: 899px) {
+  .music {
+    min-height: 100vw;
+  }
+}

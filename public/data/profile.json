@@ -1,0 +1,266 @@
+{
+  "name": "Leonardo Orellana",
+  "shortName": "Leo",
+  "photo": null,
+  "casualPhoto": null,
+  "about": [
+    "Trabajo en Accusys Technology desde 2022. Empecé con Java, Spring Boot y Angular, y hoy desarrollo agentes conversacionales de IA para bancos.",
+    "Soy Técnico Superior en Diseño y Programación Web por la Escuela Da Vinci, así que también diseño las interfaces que programo."
+  ],
+  "casualAbout": [
+    "Soy Leo. De día programo y de noche soy Soulsito, un segador con cuernos que toca la guadaña como si fuera una guitarra.",
+    "Me gustan el anime, el cine, la música, el básquet y los videojuegos. Varios de mis proyectos hablan de eso."
+  ],
+  "experience": [
+    {
+      "role": "Ingeniería de IA",
+      "place": "Accusys Technology",
+      "period": "julio de 2025 a hoy",
+      "text": "Diseño y desarrollo flujos conversacionales con varios agentes para automatizar la atención de clientes bancarios."
+    },
+    {
+      "role": "Desarrollo full stack y backend",
+      "place": "Accusys Technology",
+      "period": "julio de 2022 a julio de 2025",
+      "text": "Desarrollé aplicaciones y microservicios con Java, Spring Boot y Angular, y optimicé el acceso a los datos."
+    }
+  ],
+  "studies": [
+    {
+      "title": "Técnico Superior en Diseño y Programación Web",
+      "place": "Escuela Da Vinci",
+      "period": "título obtenido"
+    },
+    {
+      "title": "Tecnicatura Universitaria en Informática",
+      "place": "Universidad Nacional de General Sarmiento",
+      "period": "2021 a 2023"
+    }
+  ],
+  "courses": [
+    {
+      "title": "Microservicios y APIs REST con Spring Boot, OAuth2 y Docker",
+      "place": "Udemy"
+    },
+    {
+      "title": "Angular: webapp full stack de cero a experto",
+      "place": "Udemy"
+    },
+    {
+      "title": "Java Spring",
+      "place": "Platzi"
+    },
+    {
+      "title": "Java SE orientado a objetos",
+      "place": "Platzi"
+    },
+    {
+      "title": "Testing en Java",
+      "place": "Platzi"
+    },
+    {
+      "title": "JavaScript desde cero",
+      "place": "Platzi"
+    },
+    {
+      "title": "Git y GitHub profesional",
+      "place": "Platzi"
+    },
+    {
+      "title": "Responsive design",
+      "place": "Platzi"
+    },
+    {
+      "title": "Animaciones con CSS",
+      "place": "Platzi"
+    },
+    {
+      "title": "HTML y CSS",
+      "place": "Platzi"
+    }
+  ],
+  "strengths": [
+    {
+      "area": "IA",
+      "technologies": ["Python", "FastAPI", "LangChain", "LangGraph"]
+    },
+    {
+      "area": "Backend",
+      "technologies": ["Java", "Spring Boot", "Node.js"]
+    },
+    {
+      "area": "Frontend",
+      "technologies": ["Angular", "TypeScript", "React", "Vue"]
+    },
+    {
+      "area": "Datos y nube",
+      "technologies": ["MySQL", "MongoDB", "Docker", "AWS"]
+    }
+  ],
+  "contact": [
+    {
+      "label": "Correo",
+      "text": "orellanaleonardo782@gmail.com",
+      "url": "mailto:orellanaleonardo782@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "text": "Leonardo Orellana",
+      "url": "https://www.linkedin.com/in/leonardo-orellana-dev/"
+    },
+    {
+      "label": "GitHub",
+      "text": "leo2143",
+      "url": "https://github.com/leo2143"
+    },
+    {
+      "label": "CV",
+      "text": null,
+      "url": null
+    }
+  ],
+  "channel": {
+    "name": "Soulsito",
+    "text": "A veces hago directos y subo mis gameplays a YouTube. Ahí soy Soulsito.",
+    "label": "Ver el canal de YouTube",
+    "url": "https://www.youtube.com/@soulsitosz"
+  },
+  "music": {
+    "text": "Tengo un gusto musical muy amplio, repartido en varias playlists.",
+    "label": "Ver mi perfil en Spotify",
+    "url": "https://open.spotify.com/user/8aayzehf6mtqewkgvwu7w4ltl",
+    "playlists": [
+      {
+        "name": "Soulsito",
+        "url": "https://open.spotify.com/playlist/75pfQGnfPtMflQWYh3UJ1L"
+      },
+      {
+        "name": "Pop&demas",
+        "url": "https://open.spotify.com/playlist/2Vjpu9RGdkRiEFNabBEqGO"
+      },
+      {
+        "name": "rock, rock y rock del bueno",
+        "url": "https://open.spotify.com/playlist/57ejizWva1poV2P6PKe4tl"
+      },
+      {
+        "name": "Electronica Random",
+        "url": "https://open.spotify.com/playlist/3NJulh8txO3aGDaGtNydA7"
+      }
+    ]
+  },
+  "sport": {
+    "text": "Hago varios deportes, pero el que más me gusta es el básquet."
+  },
+  "favourites": [
+    {
+      "group": "Anime",
+      "titles": [
+        {
+          "name": "Frieren",
+          "images": [
+            {
+              "src": "/favourites/frieren-escena.webp",
+              "alt": "Frieren, Fern y Stark en una pradera",
+              "width": 1200,
+              "height": 675
+            },
+            {
+              "src": "/favourites/frieren-poster.webp",
+              "alt": "Afiche de Frieren con su báculo",
+              "width": 600,
+              "height": 848
+            }
+          ],
+          "credit": {
+            "text": "Imágenes: TVmaze",
+            "url": "https://www.tvmaze.com/shows/69956/frieren-beyond-journeys-end"
+          }
+        },
+        {
+          "name": "Los siete pecados capitales",
+          "images": [
+            {
+              "src": "/favourites/siete-pecados-escena.webp",
+              "alt": "Meliodas, Ban, Diane y King en una escena de la serie",
+              "width": 1200,
+              "height": 675
+            },
+            {
+              "src": "/favourites/siete-pecados-poster.webp",
+              "alt": "Afiche de Los siete pecados capitales",
+              "width": 600,
+              "height": 882
+            }
+          ],
+          "credit": {
+            "text": "Imágenes: TVmaze",
+            "url": "https://www.tvmaze.com/shows/8524/the-seven-deadly-sins"
+          }
+        },
+        {
+          "name": "Kuroko no Basket",
+          "images": [
+            {
+              "src": "/favourites/kuroko-escena.webp",
+              "alt": "Kuroko lleva la pelota con la camiseta de Seirin",
+              "width": 1200,
+              "height": 675
+            },
+            {
+              "src": "/favourites/kuroko-poster.webp",
+              "alt": "Afiche de Kuroko no Basket",
+              "width": 600,
+              "height": 882
+            }
+          ],
+          "credit": {
+            "text": "Imágenes: TVmaze",
+            "url": "https://www.tvmaze.com/shows/6873/kuroko-no-basuke"
+          }
+        },
+        {
+          "name": "Black Clover",
+          "images": [
+            {
+              "src": "/favourites/black-clover-escena.webp",
+              "alt": "Los Toros Negros reunidos frente a su base",
+              "width": 1200,
+              "height": 675
+            },
+            {
+              "src": "/favourites/black-clover-poster.webp",
+              "alt": "Afiche de Black Clover con Yuno y Asta",
+              "width": 600,
+              "height": 882
+            }
+          ],
+          "credit": {
+            "text": "Imágenes: TVmaze",
+            "url": "https://www.tvmaze.com/shows/31396/black-clover"
+          }
+        }
+      ]
+    },
+    {
+      "group": "Películas",
+      "titles": [
+        {
+          "name": "La La Land",
+          "video": "https://www.youtube.com/watch?v=0pdqf4P9MB8",
+          "credit": {
+            "text": "Tráiler oficial de Lionsgate",
+            "url": "https://www.youtube.com/watch?v=0pdqf4P9MB8"
+          }
+        },
+        {
+          "name": "Meteoro",
+          "video": "https://www.youtube.com/watch?v=7N9Lm3M9RIQ",
+          "credit": {
+            "text": "Adelanto oficial de Warner Bros.",
+            "url": "https://www.youtube.com/watch?v=7N9Lm3M9RIQ"
+          }
+        }
+      ]
+    }
+  ]
+}

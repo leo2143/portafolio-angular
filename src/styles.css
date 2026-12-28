@@ -1,0 +1,323 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+
+/* Angles of the project wheel. Registered so that CSS can animate them. */
+@property --turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --entry {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+:root {
+  --wine: #501537;
+  --night: #2c081e;
+  --tint: #e3b56a;
+  --paper: #faf6ef;
+  --ink: #101113;
+  --cream: #f6efd9;
+  --horn: #8f9cd6;
+  --gold: #f2c75c;
+
+  /* Curves and timings come from the motion study in Figma. */
+  --spin: cubic-bezier(0.16, 1, 0.3, 1);
+  --slam: cubic-bezier(0.2, 1.4, 0.4, 1);
+
+  /* Height of the part of the navigation bar that stays in view. */
+  --bar: 76px;
+
+  --bg: var(--wine);
+  --fg: var(--paper);
+  --muted: color-mix(in srgb, var(--paper) 74%, var(--wine));
+  --heading: var(--paper);
+  --accent: var(--tint);
+  --on-accent: var(--night);
+  --focus: var(--tint);
+
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+  font-size: 106.25%;
+  line-height: 1.55;
+  color: var(--fg);
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+}
+
+@media (max-width: 960px) {
+  :root {
+    --bar: 52px;
+  }
+}
+
+/* Informal mode: ink on the cream paper of a manga page. */
+:root[data-mode='casual'] {
+  --bg: var(--cream);
+  --fg: var(--ink);
+  --muted: #54503f;
+  --heading: var(--ink);
+  --accent: var(--ink);
+  --on-accent: var(--cream);
+  --focus: var(--wine);
+}
+
+/* Full-width stripes that change the palette for what is inside. */
+.band {
+  background: var(--bg);
+  color: var(--fg);
+}
+:root:not([data-mode='casual']) .light {
+  --bg: var(--paper);
+  --fg: var(--night);
+  --muted: color-mix(in srgb, var(--wine) 78%, var(--paper));
+  --heading: var(--wine);
+  --accent: var(--wine);
+  --on-accent: var(--paper);
+  --focus: var(--wine);
+}
+:root:not([data-mode='casual']) .tint {
+  --bg: var(--tint);
+  --fg: var(--night);
+  --muted: color-mix(in srgb, var(--wine) 88%, var(--tint));
+  --heading: var(--wine);
+  --accent: var(--wine);
+  --on-accent: var(--paper);
+  --focus: var(--wine);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+/* Not on body: there it would pass to the viewport, which could still scroll. */
+app-root {
+  display: block;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--heading);
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: clamp(2.4rem, 8vw, 7rem);
+}
+h2 {
+  font-size: clamp(1.55rem, 6vw, 5rem);
+}
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button {
+  font: inherit;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+main:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4.4vw, 4rem);
+}
+.page {
+  padding-block: clamp(2rem, 5vw, 4rem) 5rem;
+}
+.lead {
+  max-width: 44ch;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.45;
+}
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    font-stretch 0.35s var(--spin),
+    padding 0.35s var(--spin);
+}
+/* The letters widen into the padding, so nothing around the button moves much. */
+.button:hover {
+  padding-inline: 1.1rem;
+  font-stretch: 105%;
+}
+
+/* One frame of a manga page. --l and --r slant its sides, --t and --b its top and bottom. */
+.panel {
+  --l: 0px;
+  --r: 0px;
+  --t: 0px;
+  --b: 0px;
+  --shape: polygon(var(--l) var(--t), 100% 0, calc(100% - var(--r)) calc(100% - var(--b)), 0 100%);
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+}
+.panel::before,
+.art {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--ink);
+  clip-path: var(--shape);
+}
+.panel > .art {
+  inset: 5px;
+  background-color: var(--fill, var(--cream));
+}
+.art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Headings widen as they come up the screen. One line, so the page never reflows. */
+.widen {
+  font-stretch: 125%;
+  white-space: nowrap;
+}
+@supports (animation-timeline: view()) {
+  .widen {
+    animation: widen linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 38%;
+  }
+}
+@keyframes widen {
+  from {
+    font-stretch: 60%;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  h2 {
+    font-size: clamp(1.4rem, 7.6vw, 3rem);
+  }
+  .widen {
+    font-stretch: 110%;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  translate: 0 -200%;
+}
+.skip-link:focus {
+  translate: none;
+}
+
+/* A stored informal mode waits for hydration. If that never comes, the page shows anyway. */
+[data-waiting] main {
+  animation: wait 3s step-end;
+}
+@keyframes wait {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* The bar stays above the covers that travel between pages. */
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+
+/* Changing mode turns the page with a diagonal cut. */
+[data-wipe] * {
+  view-transition-name: none !important;
+}
+[data-wipe]::view-transition-old(root) {
+  animation: none;
+}
+[data-wipe]::view-transition-new(root) {
+  animation: wipe-left 0.75s var(--spin);
+  mix-blend-mode: normal;
+}
+[data-wipe='professional']::view-transition-new(root) {
+  animation-name: wipe-right;
+}
+@keyframes wipe-left {
+  from {
+    clip-path: polygon(130% 0, 130% 0, 130% 100%, 100% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 130% 0, 130% 100%, -30% 100%);
+  }
+}
+@keyframes wipe-right {
+  from {
+    clip-path: polygon(-30% 0, 0 0, -30% 100%, -30% 100%);
+  }
+  to {
+    clip-path: polygon(-30% 0, 130% 0, 100% 100%, -30% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    animation-timeline: auto !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

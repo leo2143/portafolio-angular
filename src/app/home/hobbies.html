@@ -1,0 +1,61 @@
+<section class="wrap" id="hobbies">
+  <h2 class="widen">Fuera del código</h2>
+
+  <article class="panel channel">
+    <div class="art"></div>
+    <div>
+      <h3>
+        <img
+          src="/soulsito/wordmark.webp"
+          [alt]="profile().channel.name"
+          width="640"
+          height="390"
+        />
+      </h3>
+      <p>{{ profile().channel.text }}</p>
+      <a class="button" [href]="profile().channel.url" target="_blank" rel="noopener">{{
+        profile().channel.label
+      }}</a>
+    </div>
+  </article>
+
+  <app-favourites [groups]="profile().favourites" />
+
+  <article class="panel music">
+    <div class="art">
+      <img
+        src="/soulsito/rocker.webp"
+        alt="Soulsito salta y toca su guadaña como una guitarra"
+        width="1400"
+        height="788"
+        loading="lazy"
+      />
+    </div>
+    <div class="note">
+      <h3>Música</h3>
+      <p>{{ profile().music.text }}</p>
+      <a class="button" [href]="profile().music.url" target="_blank" rel="noopener">{{
+        profile().music.label
+      }}</a>
+    </div>
+  </article>
+
+  @if (profile().music.playlists.length) {
+    <app-playlists [playlists]="profile().music.playlists" />
+  }
+
+  <article class="panel sport">
+    <div class="art"></div>
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="94" fill="#e8843a" />
+      <g fill="none" stroke="#101113" stroke-width="7">
+        <circle cx="100" cy="100" r="94" />
+        <path d="M6 100h188M100 6v188M34 33c44 38 44 96 0 134M166 33c-44 38-44 96 0 134" />
+      </g>
+    </svg>
+    <div>
+      <h3>Básquet</h3>
+      <p>{{ profile().sport.text }}</p>
+    </div>
+  </article>
+</section>
