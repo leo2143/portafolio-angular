@@ -1,0 +1,110 @@
+<ng-template #intro>
+  <h1>
+    @for (word of profile().name.split(' '); track $index) {
+      <span>{{ word }}</span>{{ $last ? '' : ' ' }}
+    }
+  </h1>
+  <p class="lead role">Desarrollador full stack, hoy en ingeniería de IA para bancos.</p>
+</ng-template>
+
+@if (featured().length) {
+  <app-project-wall [projects]="featured()" [total]="total()">
+    <ng-container [ngTemplateOutlet]="intro" />
+  </app-project-wall>
+} @else {
+  <section class="wrap page">
+    <ng-container [ngTemplateOutlet]="intro" />
+    @if (failed()) {
+      <app-load-error />
+    }
+  </section>
+}
+
+<section class="about" id="sobre-mi">
+  <div class="wrap">
+    <h2 class="turns">Sobre mí</h2>
+    @if (profile().photo; as photo) {
+      <img
+        class="photo"
+        [src]="photo.src"
+        [alt]="photo.alt"
+        [width]="photo.width"
+        [height]="photo.height"
+      />
+    }
+    <div class="telling">
+      @for (paragraph of profile().about; track paragraph) {
+        <p><app-lit-text [text]="paragraph" /></p>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="wrap skills" id="tecnologias">
+  <h2 class="turns">Con qué construyo</h2>
+  <dl>
+    @for (strength of profile().strengths; track strength.area) {
+      <div>
+        <dt>{{ strength.area }}</dt>
+        <dd>{{ strength.technologies.join(', ') }}</dd>
+      </div>
+    }
+  </dl>
+  <p><a class="button quiet" routerLink="/proyectos">Buscar proyectos por tecnología</a></p>
+</section>
+
+<section class="wrap path" id="formacion">
+  <h2 class="turns">Recorrido</h2>
+  <div>
+    <h3>Experiencia</h3>
+    <ol>
+      @for (job of profile().experience; track job.role) {
+        <li>
+          <h4>{{ job.role }}</h4>
+          <p class="when">{{ job.place }}, {{ job.period }}</p>
+          <p>{{ job.text }}</p>
+        </li>
+      }
+    </ol>
+    <h3>Formación</h3>
+    <ol>
+      @for (study of profile().studies; track study.title) {
+        <li>
+          <h4>{{ study.title }}</h4>
+          <p class="when">{{ study.place }}, {{ study.period }}</p>
+        </li>
+      }
+    </ol>
+    <details>
+      <summary>Ver {{ profile().courses.length }} cursos terminados</summary>
+      <ul>
+        @for (course of profile().courses; track course.title) {
+          <li>
+            {{ course.title }} <span>{{ course.place }}</span>
+          </li>
+        }
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="wrap contact" id="contacto">
+  <div class="screen">
+    <h2>Contacto</h2>
+    <dl>
+      @for (channel of contact(); track channel.label) {
+        <div>
+          <dt>{{ channel.label }}</dt>
+          <dd>
+            <a
+              [href]="channel.url"
+              [attr.target]="channel.url?.startsWith('http') ? '_blank' : null"
+              rel="noopener"
+              >{{ channel.text }}</a
+            >
+          </dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

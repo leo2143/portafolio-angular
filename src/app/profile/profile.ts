@@ -13,7 +13,7 @@ export interface Profile {
   photo: ProjectImage | null;
   casualPhoto: ProjectImage | null;
   about: string[];
-  casualAbout: string[];
+  casualAbout: { day: string; night: string; likes: string };
   experience: { role: string; place: string; period: string; text: string }[];
   studies: { title: string; place: string; period: string }[];
   courses: { title: string; place: string }[];

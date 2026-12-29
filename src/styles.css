@@ -1,18 +1,6 @@
 @import '@fontsource-variable/anybody/standard.css';
 @import '@fontsource-variable/instrument-sans/wght.css';
 
-/* Angles of the project wheel. Registered so that CSS can animate them. */
-@property --turn {
-  syntax: '<angle>';
-  inherits: true;
-  initial-value: 0deg;
-}
-@property --entry {
-  syntax: '<angle>';
-  inherits: true;
-  initial-value: 0deg;
-}
-
 :root {
   --wine: #501537;
   --night: #2c081e;
@@ -72,28 +60,10 @@
   --focus: var(--wine);
 }
 
-/* Full-width stripes that change the palette for what is inside. */
+/* Full-width stripe with the colours of the page. */
 .band {
   background: var(--bg);
   color: var(--fg);
-}
-:root:not([data-mode='casual']) .light {
-  --bg: var(--paper);
-  --fg: var(--night);
-  --muted: color-mix(in srgb, var(--wine) 78%, var(--paper));
-  --heading: var(--wine);
-  --accent: var(--wine);
-  --on-accent: var(--paper);
-  --focus: var(--wine);
-}
-:root:not([data-mode='casual']) .tint {
-  --bg: var(--tint);
-  --fg: var(--night);
-  --muted: color-mix(in srgb, var(--wine) 88%, var(--tint));
-  --heading: var(--wine);
-  --accent: var(--wine);
-  --on-accent: var(--paper);
-  --focus: var(--wine);
 }
 
 *,

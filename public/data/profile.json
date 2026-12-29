@@ -7,10 +7,11 @@
     "Trabajo en Accusys Technology desde 2022. Empecé con Java, Spring Boot y Angular, y hoy desarrollo agentes conversacionales de IA para bancos.",
     "Soy Técnico Superior en Diseño y Programación Web por la Escuela Da Vinci, así que también diseño las interfaces que programo."
   ],
-  "casualAbout": [
-    "Soy Leo. De día programo y de noche soy Soulsito, un segador con cuernos que toca la guadaña como si fuera una guitarra.",
-    "Me gustan el anime, el cine, la música, el básquet y los videojuegos. Varios de mis proyectos hablan de eso."
-  ],
+  "casualAbout": {
+    "day": "Soy Leo. Programo agentes de IA para bancos.",
+    "night": "Soy Soulsito, un segador con cuernos que toca la guadaña como si fuera una guitarra.",
+    "likes": "Me gustan el anime, el cine, la música, el básquet y los videojuegos. Varios de mis proyectos hablan de eso."
+  },
   "experience": [
     {
       "role": "Ingeniería de IA",

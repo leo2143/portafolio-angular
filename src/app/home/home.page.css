@@ -1,18 +1,4 @@
-.opening {
-  padding-block: clamp(0.5rem, 2vh, 1.5rem) 1rem;
-  overflow: clip;
-}
-.role {
-  max-width: 62ch;
-  margin-top: 0.75rem;
-  animation: show 0.4s 0.7s ease-out backwards;
-}
-@keyframes show {
-  from {
-    opacity: 0;
-  }
-}
-
+/* Informal mode. The professional home has a component of its own. */
 .episodes {
   display: grid;
   gap: clamp(1.5rem, 3vw, 2.5rem);
@@ -28,76 +14,9 @@
 }
 .about {
   display: grid;
-  gap: 2.5rem 5rem;
-  align-items: end;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 0;
 }
-.about .lead {
-  max-width: 34ch;
-  font-size: clamp(1.3rem, 2.3vw, 2.1rem);
-  line-height: 1.32;
-}
-.photo {
-  width: min(100%, 420px);
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Section title, then group, then entry: each step quieter than the one above it. */
-.path {
-  display: grid;
-  gap: 3.5rem 5rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-.path h3 {
-  margin-bottom: 1.75rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--fg) 28%, transparent);
-  font-size: clamp(1.3rem, 2.2vw, 2rem);
-  font-weight: 850;
-  letter-spacing: 0;
-}
-.path li + li {
-  margin-top: 2.25rem;
-}
-h4 {
-  margin: 0;
-  color: var(--heading);
-  font-size: clamp(1.1rem, 1.4vw, 1.2rem);
-  font-weight: 700;
-  line-height: 1.3;
-}
-.path p {
-  max-width: 48ch;
-  margin: 0.35rem 0 0;
-}
-.path .when {
-  color: var(--muted);
-}
-details {
-  margin-top: 2.25rem;
-}
-summary {
-  width: fit-content;
-  padding-block: 0.5rem;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-.path .courses li {
-  margin: 0;
-  padding-block: 0.35rem;
-}
-.courses span {
-  color: var(--muted);
-}
-
 .contact dl {
   display: grid;
   gap: 1.75rem 3rem;
@@ -124,47 +43,32 @@ summary {
   text-decoration-thickness: 2px;
 }
 
-/* Informal: the photo goes in a frame, too. */
-:host-context([data-mode='casual']) .photo {
-  border: 5px solid var(--ink);
-}
-
-/* Informal: the last frame of the page. The drawing leaves its left side for the text. */
+/* The last frame of the page. The Reaper leans in beside the text, or below it. */
 .contact .panel {
   --b: clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(1.75rem, 4.5vw, 4rem) clamp(1.25rem, 4.5vw, 4rem) 66%;
+  --fill: #97a3e6;
+  padding: clamp(1.75rem, 4.5vw, 4rem) clamp(1.25rem, 4.5vw, 4rem) 100vw;
 }
-.thumbs-up {
-  background: #97a3e6 url('/soulsito/thumbs-up.webp') right bottom / 100% auto no-repeat;
+.contact .art {
+  background-image: radial-gradient(#aab4ee 28%, transparent 30%);
+  background-size: 14px 14px;
+}
+app-reaper-peek {
+  position: absolute;
+  right: 0;
+  /* His feet meet the slanted lower edge. */
+  bottom: calc(var(--b) * 0.72);
+  width: 100%;
+  height: 92vw;
 }
 @media (min-width: 900px) {
-  .contact > div:not(.panel) dl {
-    grid-template-columns: 1.3fr 1fr 1fr;
-  }
-  /* Without a photo, the title takes the empty half. */
-  .about:not(:has(.photo)) > div {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    column-gap: 4rem;
-  }
-  .about:not(:has(.photo)) h2 {
-    grid-row: span 9;
-  }
-  .about:has(.photo) {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .photo {
-    width: clamp(280px, 28vw, 420px);
-  }
-  .path {
-    grid-template-columns: 1fr 1fr;
-  }
   .contact .panel {
     min-height: 640px;
     padding-bottom: 6rem;
     padding-right: 55%;
   }
-  .thumbs-up {
-    background-size: cover;
+  app-reaper-peek {
+    width: 55%;
+    height: 84%;
   }
 }
