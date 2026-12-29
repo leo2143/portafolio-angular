@@ -1,4 +1,4 @@
-import { Project } from './project';
+import { Project, ProjectImage } from './project';
 
 /** Projects in view at once, on the home page and in the list: few enough to compare at a glance. */
 export const MAX_SHOWN = 5;
@@ -55,6 +55,11 @@ export function neighbours(
     previous: projects[index === 0 ? last : index - 1],
     next: projects[index === last ? 0 : index + 1],
   };
+}
+
+/** The first screen of a project as seen on a computer, if there is one. */
+export function wideScreen(project: Project): ProjectImage | undefined {
+  return project.gallery?.find((image) => image.width > image.height);
 }
 
 /** Splits a list into rows of three and two, in turns, like the frames of a comic page. */

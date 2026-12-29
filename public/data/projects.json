@@ -88,6 +88,13 @@
         "height": 900
       }
     ],
+    "page": {
+      "src": "/projects/nuri-task/page.webp",
+      "alt": "Página de presentación de Nuri Task, de arriba a abajo: portada con la nutria, beneficios, reseñas y funciones.",
+      "width": 1440,
+      "height": 4200,
+      "url": "https://nuri-task-landing.vercel.app"
+    },
     "sections": [
       {
         "heading": "La idea",
@@ -312,6 +319,13 @@
         "height": 900
       }
     ],
+    "page": {
+      "src": "/projects/poke-nfts/page.webp",
+      "alt": "Página de PokeNfts de arriba a abajo: portada, presentación, filosofía y catálogo de cartas de Pokémon.",
+      "width": 1440,
+      "height": 4200,
+      "url": "https://poke-nfts-seven.vercel.app"
+    },
     "sections": [
       {
         "heading": "El proyecto",
@@ -376,6 +390,13 @@
         "height": 1688
       }
     ],
+    "page": {
+      "src": "/projects/terry-store/page.webp",
+      "alt": "Página de inicio de Terry Store de arriba a abajo: bienvenida de Terry, video de Hyrule y pie de página.",
+      "width": 1440,
+      "height": 2169,
+      "url": "https://terry-store.infinityfreeapp.com"
+    },
     "sections": [
       {
         "heading": "El proyecto",
@@ -585,6 +606,13 @@
         "height": 900
       }
     ],
+    "page": {
+      "src": "/projects/elden-ring/page.webp",
+      "alt": "Página de inicio de la web de Elden Ring de arriba a abajo: bienvenida, introducción al juego y formulario de sorteo.",
+      "width": 1440,
+      "height": 2500,
+      "url": "https://elden-ring-fan-web.vercel.app"
+    },
     "sections": [
       {
         "heading": "El proyecto",
@@ -681,6 +709,13 @@
         "height": 900
       }
     ],
+    "page": {
+      "src": "/projects/nintendo-switch/page.webp",
+      "alt": "Página de Nintendo Switch OLED de arriba a abajo: portada, consola, características y modos de juego.",
+      "width": 1440,
+      "height": 4000,
+      "url": "https://nintendo-switch-landing-page-leonardo-s-projects-7266c83f.vercel.app/"
+    },
     "sections": [
       {
         "heading": "El proyecto",
@@ -737,6 +772,13 @@
         "height": 900
       }
     ],
+    "page": {
+      "src": "/projects/batatabit/page.webp",
+      "alt": "Página de Batatabit de arriba a abajo: portada, tabla de cotizaciones, beneficios y planes.",
+      "width": 1440,
+      "height": 2972,
+      "url": "https://65e902ad76bd4a76448c0e35--batatabit-v1.netlify.app/"
+    },
     "sections": [
       {
         "heading": "El proyecto",
