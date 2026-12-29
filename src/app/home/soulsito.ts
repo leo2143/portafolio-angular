@@ -1,17 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { loadReaper, ReaperClip } from '../reaper/reaper-clip';
 
-/** The brand's Reaper: strides in from the right, then stands there. Fills its container. */
+/** The brand's Reaper: strides in from the right, stands there and waves back. Fills its container. */
 @Component({
   selector: 'app-soulsito',
+  imports: [ReaperClip],
   template: `
     <div class="walker" aria-hidden="true"></div>
-    <img
+    <button
+      type="button"
       class="standing"
-      src="/soulsito/standing.webp"
-      alt="Soulsito, un segador con cuernos cuya guadaña termina en guitarra"
-      width="360"
-      height="907"
-    />
+      aria-label="Saludar a Soulsito, un segador con cuernos cuya guadaña termina en guitarra"
+      (click)="wave()"
+      (pointerenter)="$event.pointerType === 'mouse' && wave()"
+    >
+      @if (waving()) {
+        <app-reaper-clip name="wave" [once]="true" (done)="waving.set(false)" />
+      } @else {
+        <app-reaper-clip name="idle" still="/soulsito/reaper-idle-still.webp" />
+      }
+    </button>
   `,
   styles: `
     :host {
@@ -28,8 +36,18 @@ import { Component } from '@angular/core';
       height: 100%;
     }
     .standing {
-      width: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
       animation: wait 1.5s step-end backwards;
+    }
+    .standing:focus-visible {
+      outline: 4px solid var(--ink);
+      outline-offset: -4px;
+    }
+    app-reaper-clip {
+      height: 100%;
     }
     @keyframes wait {
       from {
@@ -41,6 +59,7 @@ import { Component } from '@angular/core';
       aspect-ratio: 242 / 472;
       background: url('/soulsito/walk.webp') 0 0 / 800% 100%;
       opacity: 0;
+      pointer-events: none;
       animation:
         step 0.45s 0.6s steps(8, jump-none) 2,
         stride 0.9s 0.6s ease-out;
@@ -67,4 +86,13 @@ import { Component } from '@angular/core';
     }
   `,
 })
-export class Soulsito {}
+export class Soulsito {
+  protected readonly waving = signal(false);
+
+  protected wave(): void {
+    loadReaper('wave').then(
+      () => this.waving.set(true),
+      () => undefined,
+    );
+  }
+}
