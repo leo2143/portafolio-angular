@@ -25,10 +25,16 @@ describe('playlists', () => {
     const buttons = [...page.querySelectorAll('button')];
     expect(buttons.map((button) => button.textContent?.trim())).toEqual(['Rock', 'Jazz']);
     expect(page.querySelector('iframe')).toBeNull();
+    expect(page.querySelector('app-reaper-clip')).toBeNull();
 
+    const moved = vi.fn();
+    page.querySelector('.player')!.scrollIntoView = moved;
     buttons[1].click();
     await fixture.whenStable();
+    // On a phone it would open below the edge of the screen.
+    expect(moved).toHaveBeenCalledWith({ block: 'nearest' });
     expect(page.querySelectorAll('iframe')).toHaveLength(1);
+    expect(page.querySelectorAll('app-reaper-clip')).toHaveLength(1);
     expect(page.querySelector('iframe')?.src).toBe(
       'https://open.spotify.com/embed/playlist/BBB222',
     );
