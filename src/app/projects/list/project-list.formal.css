@@ -1,0 +1,47 @@
+:host-context(:root:not([data-mode='casual'])) {
+  & .page {
+    background: radial-gradient(70rem 46rem at 78% 0, var(--wine), transparent);
+  }
+  & h1 {
+    font-stretch: 100%;
+    animation: none;
+  }
+  & .filters {
+    margin-block: clamp(2rem, 4vw, 3.5rem) 0;
+  }
+  & nav a {
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding-inline: 1.15rem;
+    font-weight: 500;
+    transition:
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+  & nav a:hover {
+    border-color: var(--tint);
+    text-decoration: none;
+  }
+  & nav a[aria-current] {
+    border-color: var(--accent);
+  }
+  & label {
+    font-weight: 500;
+  }
+  & select {
+    padding-inline: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+  }
+  & .pager .next {
+    border: 0;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: inherit;
+    font-weight: 600;
+    font-stretch: 100%;
+  }
+  & .empty {
+    padding-top: clamp(3rem, 7vw, 6rem);
+  }
+}

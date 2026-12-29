@@ -1,18 +1,6 @@
 @import '@fontsource-variable/anybody/standard.css';
 @import '@fontsource-variable/instrument-sans/wght.css';
 
-/* Angles of the project wheel. Registered so that CSS can animate them. */
-@property --turn {
-  syntax: '<angle>';
-  inherits: true;
-  initial-value: 0deg;
-}
-@property --entry {
-  syntax: '<angle>';
-  inherits: true;
-  initial-value: 0deg;
-}
-
 :root {
   --wine: #501537;
   --night: #2c081e;
@@ -54,6 +42,13 @@
   }
 }
 
+/* How far a cover is cut open, from 0 to 1. See project-cut.ts. */
+@property --cut {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 /* Informal mode: ink on the cream paper of a manga page. */
 :root[data-mode='casual'] {
   --bg: var(--cream);
@@ -65,28 +60,10 @@
   --focus: var(--wine);
 }
 
-/* Full-width stripes that change the palette for what is inside. */
+/* Full-width stripe with the colours of the page. */
 .band {
   background: var(--bg);
   color: var(--fg);
-}
-:root:not([data-mode='casual']) .light {
-  --bg: var(--paper);
-  --fg: var(--night);
-  --muted: color-mix(in srgb, var(--wine) 78%, var(--paper));
-  --heading: var(--wine);
-  --accent: var(--wine);
-  --on-accent: var(--paper);
-  --focus: var(--wine);
-}
-:root:not([data-mode='casual']) .tint {
-  --bg: var(--tint);
-  --fg: var(--night);
-  --muted: color-mix(in srgb, var(--wine) 88%, var(--tint));
-  --heading: var(--wine);
-  --accent: var(--wine);
-  --on-accent: var(--paper);
-  --focus: var(--wine);
 }
 
 *,
@@ -274,7 +251,7 @@ main:focus {
 }
 
 /* Changing mode turns the page with a diagonal cut. */
-[data-wipe] * {
+[data-wipe] :not(.cut) {
   view-transition-name: none !important;
 }
 [data-wipe]::view-transition-old(root) {
@@ -286,6 +263,37 @@ main:focus {
 }
 [data-wipe='professional']::view-transition-new(root) {
   animation-name: wipe-right;
+}
+/* On the way to the informal mode the Reaper cuts the old page open along his blade. */
+[data-hold] main * {
+  animation-play-state: paused !important;
+}
+[data-wipe='cut']::view-transition-old(root) {
+  z-index: 1;
+  animation: cut-open 0.8s linear both;
+  mix-blend-mode: normal;
+}
+[data-wipe='cut']::view-transition-new(root) {
+  animation: none;
+}
+[data-wipe='cut']::view-transition-group(scythe) {
+  z-index: 2;
+}
+/* The outline runs around the upper half and then the lower one. They part from left to right. */
+@keyframes cut-open {
+  0%,
+  50% {
+    clip-path: polygon(0 0, 100% 0, 100% 62%, 0 57%, 0 57%, 100% 62%, 100% 100%, 0 100%);
+    animation-timing-function: linear;
+  }
+  58% {
+    clip-path: polygon(0 0, 100% 0, 100% 62%, 0 49%, 0 65%, 100% 62%, 100% 100%, 0 100%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  88%,
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 -20%, 0 120%, 100% 100%, 100% 100%, 0 100%);
+  }
 }
 @keyframes wipe-left {
   from {
@@ -308,7 +316,8 @@ main:focus {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    /* Not a tiny duration: that would turn on a transition of every property of every element. */
+    transition-duration: 0s !important;
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;

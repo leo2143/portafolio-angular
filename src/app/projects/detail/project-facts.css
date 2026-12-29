@@ -1,0 +1,62 @@
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem clamp(2rem, 4.5vw, 5rem);
+  margin: 0;
+}
+dt {
+  margin-bottom: 0.3rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 850;
+  line-height: 1.2;
+}
+dd {
+  margin: 0;
+}
+.stack {
+  flex: 1 1 18rem;
+}
+.stack dd {
+  display: inline-block;
+  margin: 0.35rem 0.5rem 0 0;
+}
+.stack a {
+  display: block;
+  padding: 0.3rem 0.7rem;
+  background: var(--chip, var(--paper));
+  color: var(--chip-ink, var(--night));
+  font-weight: 600;
+  text-decoration: none;
+}
+.stack a:hover {
+  text-decoration: underline;
+}
+
+:host-context(:root:not([data-mode='casual'])) {
+  & dt {
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  & dd {
+    font-weight: 500;
+  }
+  & .stack dd {
+    margin: 0.35rem 0.4rem 0.1rem 0;
+  }
+  & .stack a {
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: none;
+    color: inherit;
+    font-weight: 500;
+    transition: border-color 0.25s;
+  }
+  & .stack a:hover {
+    border-color: var(--tint);
+    text-decoration: none;
+  }
+}

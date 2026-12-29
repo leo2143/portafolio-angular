@@ -24,7 +24,7 @@ const SECTIONS = {
   selector: 'app-site-header',
   imports: [RouterLink, RouterLinkActive, ModeSwitch],
   templateUrl: './site-header.html',
-  styleUrl: './site-header.css',
+  styleUrls: ['./site-header.css', './site-header.formal.css'],
   host: { '(window:scroll)': 'look()', '[class.moved]': 'moved()' },
 })
 export class SiteHeader {

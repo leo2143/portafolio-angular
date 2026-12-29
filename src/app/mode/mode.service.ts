@@ -7,10 +7,13 @@ import {
   Injectable,
   signal,
 } from '@angular/core';
+import { loadReaper } from '../reaper/reaper-clip';
 
 export type Mode = 'professional' | 'casual';
 
 const STORAGE_KEY = 'portfolio-mode';
+/** When the blade reaches the page, in ms. Matches `cut-open` in styles.css. */
+const BLADE_LANDS = 400;
 
 /**
  * Professional or informal reading of the same site. The server always renders
@@ -24,11 +27,15 @@ export class ModeService {
 
   readonly mode = this.current.asReadonly();
   readonly casual = computed(() => this.current() === 'casual');
+  /** True while the Reaper cuts the professional page open. */
+  readonly cutting = signal(false);
+  private scythe = false;
 
   constructor() {
     afterNextRender(() => {
       if (this.read() === 'casual') this.apply('casual');
       delete this.document.documentElement.dataset['waiting'];
+      this.sharpen();
     });
   }
 
@@ -41,23 +48,53 @@ export class ModeService {
     this.turnPage(mode);
   }
 
-  /** Shows the change as a diagonal wipe where the browser can, and at once elsewhere. */
+  /** Brings the cut in while the page is idle. Without it the change is a plain wipe. */
+  private sharpen(): void {
+    const view = this.document.defaultView;
+    const connection = (view?.navigator as { connection?: { saveData?: boolean } } | undefined)
+      ?.connection;
+    if (
+      !view?.requestIdleCallback ||
+      !this.document.startViewTransition ||
+      connection?.saveData ||
+      view.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    view.requestIdleCallback(() => {
+      loadReaper('slash').then(
+        () => (this.scythe = true),
+        () => undefined,
+      );
+    });
+  }
+
+  /** The Reaper cuts the way into the informal mode; a diagonal wipe leads back. */
   private turnPage(mode: Mode): void {
     const root = this.document.documentElement;
     if (!this.document.startViewTransition) {
       this.apply(mode);
       return;
     }
-    root.dataset['wipe'] = mode;
+    const cut = mode === 'casual' && this.scythe;
+    const wipe = cut ? 'cut' : mode;
+    root.dataset['wipe'] = wipe;
+    // The new page makes its entrance once the blade has opened the old one.
+    if (cut) root.dataset['hold'] = '';
+    const release = () => delete root.dataset['hold'];
     const transition = this.document.startViewTransition(() => {
       this.apply(mode);
+      this.cutting.set(cut);
       this.app.tick();
     });
     const clear = () => {
-      if (root.dataset['wipe'] === mode) delete root.dataset['wipe'];
+      release();
+      if (root.dataset['wipe'] !== wipe) return;
+      delete root.dataset['wipe'];
+      this.cutting.set(false);
     };
     // A second switch or a hidden tab skips the animation, which is not an error here.
-    transition.ready.catch(() => undefined);
+    transition.ready.then(() => setTimeout(release, BLADE_LANDS), release);
     transition.finished.then(clear, clear);
   }
 

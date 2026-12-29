@@ -1,0 +1,124 @@
+/* Professional mode: three pieces of dark glass that float over the page. */
+:host-context(:root:not([data-mode='casual'])) {
+  margin-bottom: calc(-1 * var(--head));
+  background: none;
+  pointer-events: none;
+
+  &::after {
+    content: none;
+  }
+  & .brand,
+  & nav,
+  & app-mode-switch {
+    align-self: center;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    pointer-events: auto;
+  }
+  & .brand {
+    gap: 0.35rem;
+    padding: 0 1.15rem 0 0.35rem;
+  }
+  & .mark {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+  & .name {
+    max-width: 12rem;
+    overflow: hidden;
+    font-size: 1.02rem;
+    font-weight: 600;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition:
+      max-width 0.5s var(--spin),
+      opacity 0.25s;
+  }
+  /* Only the monogram is left while the name is written large on the page. */
+  & .name.away {
+    max-width: 0;
+  }
+  & .brand:has(.away) {
+    gap: 0;
+    padding-right: 0.35rem;
+  }
+  & nav {
+    position: relative;
+    gap: 0;
+    padding-inline: 5px;
+  }
+  & nav a {
+    padding-inline: 1.15rem;
+    border-radius: 99px;
+    font-weight: 500;
+    transition: color 0.25s;
+  }
+  & nav a::after {
+    content: none;
+  }
+  & nav a.current {
+    color: var(--heading);
+  }
+  & nav a:focus-visible {
+    outline-offset: -4px;
+  }
+  /* A light that slides to the place being read, or to the one pointed at. */
+  & nav::before {
+    content: '';
+    position: absolute;
+    inset: 5px auto 5px 5px;
+    border-radius: 99px;
+    background: rgb(227 181 106 / 0.28);
+    opacity: 0;
+    transition:
+      left 0.45s var(--spin),
+      right 0.45s var(--spin),
+      opacity 0.25s;
+  }
+}
+@supports not (anchor-name: --place) {
+  :host-context(:root:not([data-mode='casual'])) nav a.current {
+    box-shadow: inset 0 0 0 99px rgb(227 181 106 / 0.28);
+  }
+}
+@supports (anchor-name: --place) {
+  :host-context(:root:not([data-mode='casual'])) {
+    & nav:not(:has(a:hover)) a.current,
+    & nav a:hover {
+      anchor-name: --place;
+    }
+    & nav:has(.current, a:hover)::before {
+      position-anchor: --place;
+      left: anchor(left);
+      right: anchor(right);
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 960px) {
+  :host-context(:root:not([data-mode='casual'])) {
+    --row: 64px;
+
+    & header {
+      grid-template-rows: var(--row) var(--bar);
+    }
+    & .brand {
+      justify-self: start;
+    }
+    & nav {
+      justify-self: center;
+      width: auto;
+      max-width: none;
+      font-size: clamp(0.78rem, 3.7vw, 1rem);
+    }
+    & nav a {
+      padding-inline: clamp(0.3rem, 4.2vw - 0.45rem, 1.15rem);
+      white-space: nowrap;
+    }
+  }
+}

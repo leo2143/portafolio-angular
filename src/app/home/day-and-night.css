@@ -1,0 +1,167 @@
+:host {
+  --lean: clamp(2.5rem, 5vw, 5rem);
+  display: grid;
+  gap: 0.9rem 0.8rem;
+}
+.panel {
+  display: flex;
+  align-items: end;
+  min-height: min(108vw, 34rem);
+}
+/* Rays from the sun, as in the cover. */
+.day {
+  --fill: var(--gold);
+}
+.day .art {
+  background-image: repeating-conic-gradient(
+    from 4deg at 55% 34%,
+    transparent 0 5deg,
+    #f8dc94 5deg 9deg
+  );
+}
+.art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 78%;
+  overflow: visible;
+}
+/* Below the desk there is only more desk. */
+.day .art:has(svg)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 70% 0 0;
+  background: #b5642f;
+}
+.code path {
+  stroke-dasharray: 200;
+}
+
+.night {
+  --fill: #2a2650;
+}
+.night .art {
+  background-image:
+    radial-gradient(#f6efd9 1.6px, transparent 2.2px),
+    radial-gradient(#8f9cd6 1.4px, transparent 2px);
+  background-position:
+    0 0,
+    37px 53px;
+  background-size:
+    97px 113px,
+    71px 89px;
+}
+.moon {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 74%;
+  aspect-ratio: 1;
+  margin-left: -37%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 34%, #e2d8b8 9%, transparent 9.6%),
+    radial-gradient(circle at 68% 24%, #e2d8b8 6%, transparent 6.6%),
+    radial-gradient(circle at 74% 62%, #e2d8b8 12%, transparent 12.6%), var(--cream);
+}
+.night .art img {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  width: auto;
+  height: 88%;
+  max-width: none;
+  object-fit: contain;
+  translate: -50% 0;
+}
+
+.note {
+  width: min(100% - 1.5rem, 25rem);
+  padding: 1rem 1.2rem 1.15rem;
+  border: 5px solid var(--ink);
+  background: var(--cream);
+}
+h3 {
+  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+  font-stretch: 110%;
+}
+p {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.1rem, 1.35vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.38;
+}
+.likes {
+  --fill: #fffdf6;
+  min-height: 0;
+  padding: clamp(1.6rem, 3.2vw, 3rem) clamp(1.4rem, 4vw, 4rem);
+}
+.likes p {
+  max-width: 46ch;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.1vw, 1.95rem);
+  line-height: 1.32;
+}
+
+@media (min-width: 900px) {
+  :host {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panel {
+    min-height: clamp(430px, 42vw, 640px);
+  }
+  .day {
+    --r: var(--lean);
+  }
+  .night {
+    --l: var(--lean);
+    justify-content: end;
+    margin-left: calc(-1 * var(--lean));
+  }
+  .art svg {
+    height: 84%;
+  }
+  .moon {
+    left: 44%;
+    width: 62%;
+    margin-left: -31%;
+  }
+  .night .art img {
+    left: 44%;
+    height: 94%;
+  }
+  .note {
+    width: min(58%, 23rem);
+  }
+  .likes {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+/* The sun and the moon come up with the page, and the code is typed. */
+@supports (animation-timeline: view()) {
+  .rises {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(60%);
+  }
+}
+.steam {
+  animation: steam 2.4s ease-in-out infinite alternate;
+}
+@keyframes steam {
+  from {
+    transform: translateY(6px);
+    opacity: 0.35;
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}

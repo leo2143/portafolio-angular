@@ -1,0 +1,30 @@
+<div #scene class="scene" [style.--count]="projects().length">
+  <div class="room" (pointermove)="look($event)">
+    <div class="intro" (focusin)="walk($event, 0)"><ng-content /></div>
+    <div class="camera">
+      <div class="swing">
+        <ul class="wall" aria-label="Proyectos destacados">
+          @for (project of projects(); track project.slug) {
+            <li [style.--i]="$index" [style.--case]="project.color">
+              <a [routerLink]="['/proyectos', project.slug]" (focus)="bring($event, $index)">
+                <app-project-screen [project]="project" />
+                <div class="caption">
+                  <h2>{{ project.title }}</h2>
+                  <p>{{ project.summary }}</p>
+                </div>
+              </a>
+              <div class="mirror" aria-hidden="true">
+                <app-project-poster [project]="project" [style.--case-ink]="ink(project)" />
+              </div>
+            </li>
+          }
+          <li class="all" [style.--i]="projects().length">
+            <a routerLink="/proyectos" (focus)="bring($event, projects().length)">
+              Ver los {{ total() }} proyectos
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

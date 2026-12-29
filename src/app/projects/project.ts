@@ -26,6 +26,8 @@ export interface Project {
   links: ProjectLink[];
   cover?: ProjectCover;
   gallery?: ProjectImage[];
+  /** The site from top to bottom. Professional mode scrolls it inside a window. */
+  page?: ProjectPage;
   sections: ProjectSection[];
 }
 
@@ -41,6 +43,11 @@ export interface ProjectImage {
   alt: string;
   width: number;
   height: number;
+}
+
+export interface ProjectPage extends ProjectImage {
+  /** Address the capture was taken from. */
+  url: string;
 }
 
 export interface ProjectCover extends ProjectImage {

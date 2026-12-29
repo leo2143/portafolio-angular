@@ -1,0 +1,84 @@
+@let project = this.project();
+<div class="scene" [class.tour]="project.page">
+  <div class="stage">
+    <header (focusin)="showIntro($event)">
+      <a class="back" routerLink="/proyectos" [queryParams]="{ pagina: listPage() }"
+        >Volver a todos los proyectos</a
+      >
+      <h1>{{ project.title }}</h1>
+      <p class="lead">{{ project.summary }}</p>
+      <app-project-links [links]="project.links" />
+    </header>
+    @if (view(); as view) {
+      <figure class="window" [style.view-transition-name]="'cover-' + project.slug">
+        @if (address(); as address) {
+          <figcaption>{{ address }}</figcaption>
+        }
+        <div class="view">
+          <img [src]="view.src" [alt]="view.alt" [width]="view.width" [height]="view.height" />
+        </div>
+      </figure>
+    }
+  </div>
+</div>
+
+<div class="wrap brief">
+  @if (statement(); as statement) {
+    <section>
+      <h2 class="turns">{{ project.sections[0].heading }}</h2>
+      <p class="statement"><app-lit-text [text]="statement" /></p>
+    </section>
+  }
+  <app-project-facts [project]="project" />
+</div>
+
+@if (chapters().length) {
+  <div class="lit">
+    <div class="wrap chapters">
+      @for (section of chapters(); track section.heading) {
+        <section>
+          <h2 class="turns">{{ section.heading }}</h2>
+          <div>
+            @for (paragraph of section.paragraphs; track $index) {
+              <p>{{ paragraph }}</p>
+            }
+            @if (section.items?.length) {
+              <ul>
+                @for (item of section.items; track $index) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+}
+
+@if (reel().length) {
+  <section
+    class="reel"
+    [class.alone]="reel().length === 1"
+    aria-labelledby="reel"
+    [style.--ratio]="reelRatio()"
+    [style.--gaps]="reel().length - 1"
+  >
+    <div class="belt">
+      <h2 id="reel" class="turns">{{ phonesOnly() ? 'En el celular' : 'Pantallas' }}</h2>
+      <div class="strip" tabindex="0" role="group" aria-labelledby="reel">
+        <div class="track">
+          @for (image of reel(); track image.src) {
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              [width]="image.width"
+              [height]="image.height"
+              loading="lazy"
+            />
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+}

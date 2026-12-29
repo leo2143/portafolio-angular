@@ -50,11 +50,10 @@ p {
 
 .sport {
   --fill: var(--moss, #8fae76);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
   gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.4rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(1.6rem, 3.5vw, 3rem) clamp(1.4rem, 5vw, 5rem);
 }
 .sport .art {
   background-image: radial-gradient(#a5c28d 28%, transparent 30%);
@@ -63,34 +62,15 @@ p {
 .sport p {
   margin-bottom: 0;
 }
-svg {
-  flex: none;
-  width: clamp(120px, 16vw, 230px);
-}
-.sport:hover svg {
-  animation: bounce 0.9s;
-}
-@keyframes bounce {
-  0%,
-  100% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
-  }
-  35% {
-    transform: translateY(-34%) rotate(80deg);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
-  }
-  70% {
-    transform: rotate(160deg);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
-  }
-  85% {
-    transform: translateY(-9%) rotate(180deg);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
-  }
+app-hoop {
+  width: min(100%, 30rem);
+  justify-self: center;
 }
 
 @media (min-width: 900px) {
+  .sport {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
   .channel {
     display: grid;
     align-items: center;

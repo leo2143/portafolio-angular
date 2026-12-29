@@ -1,6 +1,17 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Playlist } from '../profile/profile';
+import { ReaperClip } from '../reaper/reaper-clip';
 
 /** Address of Spotify's player for a playlist link, or null when it is not one. */
 export function playerUrl(link: string): string | null {
@@ -14,8 +25,9 @@ export function playerUrl(link: string): string | null {
 /** Playlists to pick from. Nothing is requested from Spotify until one is chosen. */
 @Component({
   selector: 'app-playlists',
+  imports: [ReaperClip],
   template: `
-    <article class="panel">
+    <article class="panel" [class.playing]="players().length">
       <div class="art"></div>
       <div>
         <h3>Dale play</h3>
@@ -25,7 +37,7 @@ export function playerUrl(link: string): string | null {
               <button
                 type="button"
                 [attr.aria-pressed]="playlist.url === chosen()?.url"
-                (click)="chosen.set(playlist)"
+                (click)="play(playlist)"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 2.500 21 12 5 21.500Z" />
@@ -36,7 +48,10 @@ export function playerUrl(link: string): string | null {
           }
         </ul>
       </div>
-      <div class="player" aria-live="polite">
+      @if (players().length) {
+        <app-reaper-clip name="rock" />
+      }
+      <div #player class="player" aria-live="polite">
         <!-- A new frame per playlist, so that the browser's back button is left alone. -->
         @for (playlist of players(); track playlist.url) {
           <iframe
@@ -70,6 +85,8 @@ export class Playlists {
   readonly playlists = input.required<Playlist[]>();
 
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly injector = inject(Injector);
+  private readonly player = viewChild.required<ElementRef<HTMLElement>>('player');
   protected readonly chosen = signal<Playlist | null>(null);
   protected readonly playable = computed(() =>
     this.playlists().filter((playlist) => playerUrl(playlist.url)),
@@ -80,4 +97,12 @@ export class Playlists {
     // Safe to trust: playerUrl only builds addresses of Spotify's own player.
     return url ? [{ ...playlist, player: this.sanitizer.bypassSecurityTrustResourceUrl(url) }] : [];
   });
+
+  /** On a phone the player is below the list: the page moves just enough to show it whole. */
+  protected play(playlist: Playlist): void {
+    this.chosen.set(playlist);
+    afterNextRender(() => this.player().nativeElement.scrollIntoView({ block: 'nearest' }), {
+      injector: this.injector,
+    });
+  }
 }

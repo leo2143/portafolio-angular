@@ -1,0 +1,263 @@
+:host {
+  display: block;
+}
+.room {
+  position: relative;
+  padding-block: calc(var(--head) + 1.5rem) 3.5rem;
+  overflow: clip;
+  /* The only lamp in the room. */
+  background: radial-gradient(75% 70% at 62% 32%, var(--wine), transparent) var(--room);
+}
+.intro {
+  padding: 0 var(--edge) 0.75rem;
+}
+
+/* A strip of screens to swipe: phones, short windows and anyone who prefers no motion. */
+.wall {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 1.5rem var(--edge) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--line) transparent;
+  list-style: none;
+}
+li {
+  flex: 0 0 min(68vw, 32rem);
+  position: relative;
+  scroll-snap-align: center;
+}
+a {
+  display: block;
+  border-radius: clamp(0.6rem, 1.3vw, 1.25rem);
+  text-decoration: none;
+}
+.caption {
+  padding: 1rem 0.25rem 0;
+}
+h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.7rem);
+  font-weight: 400;
+}
+p {
+  max-width: 58ch;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.mirror {
+  display: none;
+}
+.all a {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.6;
+  padding: 1.5rem;
+  border: 1px solid var(--tint);
+  color: var(--tint);
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.4vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.all a:hover {
+  background: var(--tint);
+  color: var(--night);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Swiping turns each screen as it passes, and lights it in the middle. */
+    @media (max-width: 899px), (max-height: 619px) {
+      li {
+        view-timeline: --pass inline;
+        perspective: 900px;
+      }
+      li > a {
+        animation: pass linear both;
+        animation-timeline: --pass;
+      }
+      app-project-screen {
+        animation: lift linear both;
+        animation-timeline: --pass;
+        animation-range: contain 0% contain 60%;
+      }
+      li:first-child app-project-screen {
+        animation-range: exit 0% exit 50%;
+      }
+    }
+
+    @media (min-width: 900px) and (min-height: 620px) {
+      .scene {
+        --wide: min(60vw, (100svh - var(--head) - 13rem) * 1.6);
+        --pitch: calc(var(--wide) + 9vw);
+        --step: 74% / var(--count);
+        height: calc(100svh + (var(--count) + 1) * 60vh);
+        view-timeline: --scene;
+        view-timeline-inset: 0;
+      }
+      .room {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        padding: 0;
+        perspective: 104vw;
+        perspective-origin: 50% 42%;
+      }
+      .intro {
+        position: absolute;
+        z-index: 1;
+        bottom: clamp(2rem, 7svh, 4.5rem);
+        left: 0;
+        padding-bottom: 0;
+        animation: leave linear both;
+        animation-timeline: --scene;
+        animation-range: contain 1% contain 13%;
+      }
+      .camera,
+      .swing,
+      .wall,
+      li {
+        transform-style: preserve-3d;
+      }
+      .camera {
+        position: absolute;
+        top: calc(var(--head) + 1.5rem);
+        left: calc(50% - var(--wide) / 2);
+        transform: rotateY(calc(var(--x, 0) * 5deg)) rotateX(calc(var(--y, 0) * -3deg));
+        transition: transform 0.9s var(--spin);
+        /* Its flat boxes stand in front of screens that are further away: only links take the pointer. */
+        pointer-events: none;
+      }
+      li > a {
+        pointer-events: auto;
+      }
+      /* From one end of the wall to its front. The origin is the middle of the first screen. */
+      .swing {
+        width: var(--wide);
+        transform-origin: 50% 40%;
+        animation: swing linear both;
+        animation-timeline: --scene;
+        animation-range: contain 0% contain 20%;
+      }
+      .wall {
+        gap: 9vw;
+        width: max-content;
+        padding: 0;
+        overflow: visible;
+        animation: walk linear both;
+        animation-timeline: --scene;
+        animation-range: contain 20% contain 94%;
+      }
+      li {
+        flex-basis: var(--wide);
+        --at: calc(20% + var(--i) * var(--step));
+      }
+      app-project-screen {
+        animation: lift linear both;
+        animation-timeline: --scene;
+        animation-range: contain calc(var(--at) - 0.42 * var(--step)) contain
+          calc(var(--at) - 0.08 * var(--step));
+      }
+      .caption {
+        animation: speak linear both;
+        animation-timeline: --scene;
+        animation-range: contain calc(var(--at) - 0.6 * var(--step)) contain
+          calc(var(--at) + 0.6 * var(--step));
+      }
+      /* The floor shines until the captions need the space. */
+      .mirror {
+        display: block;
+        position: absolute;
+        inset-inline: 0;
+        top: calc(var(--wide) / 1.6 + 0.6rem);
+        height: calc(var(--wide) / 1.6);
+        overflow: hidden;
+        border-radius: 1.25rem;
+        transform: scaleY(-1);
+        mask: linear-gradient(transparent 45%, rgb(0 0 0 / 0.34));
+        pointer-events: none;
+        animation: dim linear both;
+        animation-timeline: --scene;
+        animation-range: contain 8% contain 17%;
+      }
+      /* On arrival the screens come on one after another. */
+      li > * {
+        --late: calc(0.15s + var(--i) * 0.13s);
+      }
+      li > a {
+        animation: come-on 1.1s var(--late) var(--spin) backwards;
+      }
+    }
+  }
+}
+
+@keyframes pass {
+  from {
+    transform: rotateY(-42deg);
+  }
+  50% {
+    transform: none;
+  }
+  to {
+    transform: rotateY(42deg);
+  }
+}
+@keyframes lift {
+  to {
+    --lit: 1;
+  }
+}
+@keyframes swing {
+  from {
+    transform: translate3d(14vw, -1vh, -44vw) rotateY(57deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotateY(0deg);
+  }
+}
+@keyframes walk {
+  to {
+    transform: translateX(calc(-1 * var(--count) * var(--pitch)));
+  }
+}
+@keyframes speak {
+  0% {
+    opacity: 0;
+    transform: translateX(6rem);
+  }
+  35%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-6rem);
+  }
+}
+@keyframes dim {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-3rem);
+    visibility: hidden;
+  }
+}
+@keyframes come-on {
+  from {
+    opacity: 0;
+    transform: translateZ(-18vw);
+  }
+}

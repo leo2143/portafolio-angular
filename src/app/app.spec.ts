@@ -73,6 +73,71 @@ describe('portfolio', () => {
     }
   });
 
+  it('explains a project before listing its facts', async () => {
+    const page = await visit('/proyectos/poke-nfts');
+    const text = page.querySelector('.statement')!;
+    expect(text.textContent?.trim().replace(/\s+/g, ' ')).toBe(
+      projects.find((project) => project.slug === 'poke-nfts')!.sections[0].paragraphs![0],
+    );
+    const facts = page.querySelector('dl')!;
+    expect(text.compareDocumentPosition(facts)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect([...facts.querySelectorAll('dt')].map((term) => term.textContent)).toEqual([
+      'Tipo',
+      'Año',
+      'Tecnologías',
+    ]);
+    expect(facts.querySelector('a')?.getAttribute('href')).toBe('/proyectos?tecnologia=JavaScript');
+  });
+
+  const names = (page: HTMLElement, selector: string) =>
+    [...page.querySelectorAll<HTMLImageElement>(selector)].map((image) =>
+      image.src.split('/').pop(),
+    );
+
+  it('opens a professional project on the whole site and goes on with the other screens', async () => {
+    const page = await visit('/proyectos/terry-store');
+    expect(page.querySelector('app-project-manga')).toBeNull();
+    expect(names(page, '.window img')).toEqual(['page.webp']);
+    expect(page.querySelector('.window figcaption')?.textContent).toBe(
+      'terry-store.infinityfreeapp.com',
+    );
+    expect(names(page, '.reel img')).toEqual(['catalog.jpg', 'product.jpg', 'mobile.jpg']);
+    expect([...page.querySelectorAll('.chapters h2')].map((title) => title.textContent)).toEqual([
+      'Qué incluye',
+    ]);
+  });
+
+  it('opens a professional project without screens on its cover', async () => {
+    const page = await visit('/proyectos/music-taste');
+    expect(names(page, '.window img')).toEqual(['cover.jpg']);
+    expect(page.querySelector('.window figcaption')).toBeNull();
+    expect(page.querySelector('.reel')).toBeNull();
+    // Its first section is a list, so there is no statement and nothing is left out.
+    expect(page.querySelector('.statement')).toBeNull();
+    expect(page.querySelectorAll('.chapters section')).toHaveLength(2);
+  });
+
+  it('tells an informal project as a manga page with its first screens by the text', async () => {
+    localStorage.setItem('portfolio-mode', 'casual');
+    const page = await visit('/proyectos/terry-store');
+    expect(page.querySelector('app-project-case')).toBeNull();
+    // Two texts, the screens and the facts: every block of the page is a panel.
+    expect(page.querySelectorAll('.around a')).toHaveLength(2);
+    expect(page.querySelectorAll('.body > .panel > .art')).toHaveLength(4);
+    expect(page.querySelectorAll('.body > :not(.panel)')).toHaveLength(0);
+    expect(names(page, '.stage img')).toEqual(['home.jpg', 'mobile.jpg']);
+    expect(names(page, '.gallery img')).toEqual(['catalog.jpg', 'product.jpg']);
+    expect([...page.querySelectorAll('dt')].map((term) => term.textContent)).toContain('Va sobre');
+  });
+
+  it('shows no empty stage or gallery for an informal project without screens', async () => {
+    localStorage.setItem('portfolio-mode', 'casual');
+    const page = await visit('/proyectos/block-app');
+    expect(page.querySelector('.opening')).not.toBeNull();
+    expect(page.querySelector('.stage')).toBeNull();
+    expect(page.querySelector('.screens')).toBeNull();
+  });
+
   it('returns from a project to the page of the list that holds it', async () => {
     const page = await visit('/proyectos/cinesfera');
     expect(page.querySelector('.back')?.getAttribute('href')).toBe('/proyectos?pagina=3');
@@ -93,25 +158,86 @@ describe('portfolio', () => {
   it('features five projects at most on the home page', async () => {
     expect(projects.filter((project) => project.featured)).toHaveLength(5);
     const page = await visit('/');
-    expect(page.querySelector('app-project-wheel .more a')?.getAttribute('href')).toBe(
+    const links = [...page.querySelectorAll('app-project-wall li a')];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      ...projects
+        .filter((project) => project.featured)
+        .map((project) => `/proyectos/${project.slug}`),
       '/proyectos',
-    );
+    ]);
+    expect(links.at(-1)!.textContent).toContain(`Ver los ${projects.length} proyectos`);
   });
 
-  it('turns the wheel both ways and past the ends', async () => {
+  it('puts the site of a project under its cover, or only the cover when it has no screens', async () => {
+    const page = await visit('/proyectos?pagina=2');
+    const screens = [...page.querySelectorAll('app-project-screen')].map((screen) => [
+      ...screen.querySelectorAll('img'),
+    ]);
+    const files = screens.map((images) => images.map((image) => image.src.split('/').pop()));
+    expect(files[0]).toEqual(['cover.jpg']);
+    expect(files[2]).toEqual(['home.jpg', 'cover.jpg']);
+  });
+
+  it('lists the projects as strips in informal mode, with the site under the cover that is cut', async () => {
+    localStorage.setItem('portfolio-mode', 'casual');
+    const page = await visit('/proyectos?pagina=2');
+    expect(page.querySelector('app-project-gallery')).toBeNull();
+    const strips = [...page.querySelectorAll('app-project-strips li')];
+    expect(strips.map((strip) => strip.querySelector('h2 a')?.getAttribute('href'))).toEqual(
+      projects.slice(5, 10).map((project) => `/proyectos/${project.slug}`),
+    );
+    const files = (strip: Element) =>
+      [...strip.querySelectorAll('img')].map((image) => image.src.split('/').pop());
+    // Block App has no screens, so there is nothing to cut its cover open for.
+    expect(files(strips[0])).toEqual(['cover.jpg']);
+    expect(files(strips[2])).toEqual(['home.jpg', 'cover.jpg', 'cover.jpg']);
+  });
+
+  it('leads from a technology to its projects, only when there are some', async () => {
+    localStorage.setItem('portfolio-mode', 'casual');
     const page = await visit('/');
-    const title = () => page.querySelector('app-project-wheel h2')?.textContent;
-    const press = (label: string) => {
-      page.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!.click();
-      TestBed.tick();
-    };
-    const featured = projects.filter((project) => project.featured);
-    expect(title()).toBe(featured[0].title);
-    press('Proyecto anterior');
-    expect(title()).toBe(featured.at(-1)!.title);
-    press('Proyecto siguiente');
-    press('Proyecto siguiente');
-    expect(title()).toBe(featured[1].title);
+    const links = [...page.querySelectorAll('#tecnologias a')];
+    const used = new Set(projects.flatMap((project) => project.stack));
+    const known = profile.strengths.flatMap((strength) => strength.technologies);
+    expect(links.map((link) => link.textContent?.trim())).toEqual(
+      known.filter((technology) => used.has(technology)),
+    );
+    expect(links[1].getAttribute('href')).toBe('/proyectos?tecnologia=Spring%20Boot');
+    expect(page.querySelector('#tecnologias')?.textContent).toContain('LangGraph');
+  });
+
+  it('tells who Leo is by day and by night in informal mode', async () => {
+    localStorage.setItem('portfolio-mode', 'casual');
+    const page = await visit('/');
+    const frames = [...page.querySelectorAll('#sobre-mi .panel')];
+    expect(frames.map((frame) => frame.querySelector('p')?.textContent)).toEqual([
+      profile.casualAbout.day,
+      profile.casualAbout.night,
+      profile.casualAbout.likes,
+    ]);
+  });
+
+  it('sends the Reaper to look for a page that does not exist, in informal mode only', async () => {
+    let page = await visit('/nada');
+    expect(page.querySelector('.walker')).toBeNull();
+    expect(page.querySelector('.panel')).toBeNull();
+    TestBed.resetTestingModule();
+    configure();
+    localStorage.setItem('portfolio-mode', 'casual');
+    page = await visit('/nada');
+    expect(page.querySelector('.walker')).not.toBeNull();
+    expect(page.querySelector('h1')?.textContent).toBe('Aquí no hay ninguna página');
+  });
+
+  it('ends a professional project on the next one and the way back', async () => {
+    const page = await visit('/proyectos/star-wars');
+    const links = [...page.querySelectorAll('app-project-next a')];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/proyectos/puente-papel',
+      '/proyectos/nuri-task',
+      '/proyectos',
+    ]);
+    expect(page.querySelector('.around')).toBeNull();
   });
 
   it('filters the list from the query string', async () => {
@@ -129,10 +255,7 @@ describe('portfolio', () => {
     const page = await visit('/proyectos/nuri-task');
     expect(page.querySelector('h1')?.textContent).toBe('Nuri Task');
     expect(page.textContent).toContain('La idea');
-    expect(page.querySelector('header img')?.getAttribute('src')).toBe(
-      '/projects/nuri-task/cover.png',
-    );
-    expect(page.querySelectorAll('.gallery img')).toHaveLength(7);
+    expect(page.querySelectorAll('.window img, .reel img')).toHaveLength(7);
     const links = [...page.querySelectorAll<HTMLAnchorElement>('.links a')];
     expect(links.map((link) => link.classList.contains('live'))).toEqual([
       true,
@@ -191,5 +314,8 @@ describe('portfolio', () => {
     expect(localStorage.getItem('portfolio-mode')).toBe('casual');
     expect(document.querySelector('#hobbies')?.textContent).toContain('Kuroko no Basket');
     expect(document.querySelector('#formacion')).toBeNull();
+    // The Reaper can be greeted, and his cut is gone when the change ends.
+    expect(document.querySelector('app-soulsito button')?.ariaLabel).toContain('Saludar');
+    expect(document.querySelector('app-scythe-cut .cut')).toBeNull();
   });
 });
