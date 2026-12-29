@@ -1,0 +1,32 @@
+<dl>
+  <div>
+    <dt>Tipo</dt>
+    <dd>{{ project().kind }}</dd>
+  </div>
+  @if (project().year) {
+    <div>
+      <dt>Año</dt>
+      <dd>{{ project().year }}</dd>
+    </div>
+  }
+  @if (project().status) {
+    <div>
+      <dt>Estado</dt>
+      <dd>{{ project().status }}</dd>
+    </div>
+  }
+  @if (mode.casual() && project().theme) {
+    <div>
+      <dt>Va sobre</dt>
+      <dd>{{ project().theme }}</dd>
+    </div>
+  }
+  <div class="stack">
+    <dt>Tecnologías</dt>
+    @for (technology of project().stack; track technology) {
+      <dd>
+        <a routerLink="/proyectos" [queryParams]="{ tecnologia: technology }">{{ technology }}</a>
+      </dd>
+    }
+  </div>
+</dl>

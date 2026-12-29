@@ -1,0 +1,233 @@
+header {
+  overflow: clip;
+  background: var(--case);
+  color: var(--case-ink);
+  --focus: var(--case-ink);
+}
+.head {
+  display: grid;
+  gap: 2rem 4rem;
+  padding-block: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+}
+.back {
+  display: inline-block;
+  margin-bottom: clamp(1.5rem, 5vw, 4rem);
+  padding-block: 0.5rem;
+}
+h1 {
+  text-wrap: balance;
+}
+header h1 {
+  color: inherit;
+  font-size: clamp(2.5rem, 9vw, 8.5rem);
+  font-stretch: 100%;
+  overflow-wrap: break-word;
+  animation: widen 1s var(--spin);
+}
+.head img {
+  width: 100%;
+  height: auto;
+}
+
+.body {
+  --gap: clamp(2.5rem, 5vw, 4.5rem);
+  display: grid;
+  gap: var(--gap);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+h2 {
+  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+  font-stretch: 90%;
+}
+.body h2 {
+  margin-bottom: 1rem;
+}
+.body p,
+.body ul {
+  max-width: 56ch;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.3vw, 1.2rem);
+}
+/* What the project is comes first, and it is the largest text. */
+.opening p {
+  max-width: 40ch;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.38;
+}
+.body p + p,
+.body p + ul {
+  margin-top: 1rem;
+}
+.body ul {
+  padding-left: 1.2em;
+}
+.body li + li {
+  margin-top: 0.35rem;
+}
+
+/* The project's own screens stand in space, on a ground of its colour. */
+.stage {
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--case);
+  perspective: 1300px;
+}
+.stage img {
+  --tilt: -16deg;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 2.5rem 4rem -1rem rgb(0 0 0 / 0.5);
+  transform: rotateY(var(--tilt)) rotateX(5deg) rotateZ(1deg);
+}
+.stage .phone {
+  place-self: end;
+  width: 25%;
+  translate: 12% 12%;
+}
+.stage .phone:only-of-type {
+  place-self: center;
+  width: 46%;
+  translate: none;
+}
+@supports (animation-timeline: view()) {
+  .stage img {
+    animation: settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+}
+@keyframes settle {
+  from {
+    transform: rotateY(-38deg) rotateX(12deg) rotateZ(3deg);
+  }
+}
+
+.facts {
+  align-self: start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--wine);
+  color: var(--paper);
+  --focus: var(--tint);
+}
+.screens {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+/* Rows keep one height: each image takes width by its own proportions, uncropped. */
+.gallery img {
+  flex: var(--ratio) 1 calc(var(--ratio) * 20rem);
+  width: 0;
+  max-width: min(100%, calc(var(--ratio) * 42rem));
+  height: auto;
+  aspect-ratio: var(--ratio);
+}
+
+.head img,
+.gallery img {
+  border: 5px solid var(--ink);
+}
+header {
+  border-block: 5px solid var(--ink);
+}
+
+/* Informal: a manga page. Neighbours share a slanted gutter, and screens break out of their frame. */
+.body {
+  --gap: 14px;
+  --slant: 0px;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+.body > * {
+  --fill: oklch(from var(--case) 0.88 0.055 h);
+  align-self: stretch;
+  padding: clamp(1.75rem, 3.6vw, 3.25rem) clamp(1.4rem, 3.4vw, 3rem);
+  background: none;
+}
+.body > .opening {
+  --fill: #fffdf6;
+  padding-bottom: 5.5rem;
+}
+/* Printed dots in the colour of the project, denser towards the corner. */
+.opening .art::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 24rem);
+  height: 9rem;
+  background: radial-gradient(var(--case) 32%, transparent 35%) 0 0 / 14px 14px;
+  mask: linear-gradient(to top left, #000, transparent 48%);
+}
+.body > .stage {
+  --fill: var(--case);
+}
+.stage .art {
+  background-image: repeating-conic-gradient(
+    from 3deg at 50% 60%,
+    rgb(255 255 255 / 0.26) 0 5deg,
+    transparent 5deg 11deg
+  );
+}
+.stage img {
+  border: 5px solid var(--ink);
+  box-shadow: -14px 16px 0 var(--ink);
+}
+.body > .facts {
+  --fill: var(--ink);
+  --focus: var(--cream);
+  color: var(--cream);
+}
+@media (min-width: 900px) {
+  .head {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+  }
+  header h1 {
+    font-size: clamp(3rem, 5.4vw, 5.6rem);
+  }
+  .body {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+  .body > * {
+    grid-column: span 6;
+  }
+  .body > .opening,
+  .body > .right {
+    grid-column: span 5;
+  }
+  .body > .facts:not(.right) {
+    grid-column: 1 / -1;
+  }
+  .opening {
+    align-self: center;
+  }
+  /* Without screens, the opening takes the whole row. */
+  .body > .opening:not(:has(+ .stage)) {
+    display: grid;
+    grid-template-columns: 1fr 1.9fr;
+    grid-column: 1 / -1;
+    gap: 4rem;
+    padding-bottom: 3.5rem;
+  }
+  .body {
+    --slant: clamp(2rem, 5vw, 5rem);
+  }
+  .body > .opening:has(+ .stage),
+  .body > section:not(.opening, .right) {
+    --r: var(--slant);
+    padding-right: calc(var(--slant) + 1rem);
+  }
+  .body > .stage,
+  .body > .right {
+    --l: var(--slant);
+    margin: 0 0 0 calc(-1 * var(--slant));
+    padding-left: calc(var(--slant) + 2rem);
+  }
+}

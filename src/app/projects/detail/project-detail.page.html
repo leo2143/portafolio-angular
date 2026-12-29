@@ -1,154 +1,47 @@
 @if (project(); as project) {
   <article [style.--case]="project.color" [style.--case-ink]="ink(project)">
-    <header>
-      <div class="wrap head">
-        <div>
-          <a class="back" routerLink="/proyectos" [queryParams]="{ pagina: listPage() }"
-            >Volver a todos los proyectos</a
+    @if (mode.casual()) {
+      <app-project-manga [project]="project" [listPage]="listPage()" />
+
+      <nav class="around" aria-label="Otros proyectos">
+        @if (around().previous; as previous) {
+          <a
+            [routerLink]="['/proyectos', previous.slug]"
+            [style.--case]="previous.color"
+            [style.--case-ink]="ink(previous)"
           >
-          <h1>{{ project.title }}</h1>
-          <p class="lead">
-            {{ (mode.casual() && project.casualSummary) || project.summary }}
-          </p>
-          <div class="links">
-            @for (group of linkGroups(); track $index) {
-              <ul>
-                @for (link of group; track link.url) {
-                  <li>
-                    <a
-                      class="button"
-                      [class.live]="link.type === 'site'"
-                      [href]="link.url"
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      <app-link-icon [type]="link.type" />
-                      {{ link.label }}
-                      <span class="visually-hidden">(se abre en otra pestaña)</span>
-                    </a>
-                  </li>
-                }
-              </ul>
-            }
-          </div>
-        </div>
-        @if (project.cover; as cover) {
-          <img
-            [src]="cover.src"
-            [alt]="cover.alt"
-            [width]="cover.width"
-            [height]="cover.height"
-            [style.view-transition-name]="'cover-' + project.slug"
-          />
+            <span>Anterior</span>
+            <strong>{{ previous.title }}</strong>
+          </a>
         }
-      </div>
-    </header>
-
-    <div class="band light">
-      <div class="wrap body">
-        <dl>
-          <div>
-            <dt>Tipo</dt>
-            <dd>{{ project.kind }}</dd>
-          </div>
-          @if (project.year) {
-            <div>
-              <dt>Año</dt>
-              <dd>{{ project.year }}</dd>
-            </div>
-          }
-          @if (project.status) {
-            <div>
-              <dt>Estado</dt>
-              <dd>{{ project.status }}</dd>
-            </div>
-          }
-          @if (mode.casual() && project.theme) {
-            <div>
-              <dt>Va sobre</dt>
-              <dd>{{ project.theme }}</dd>
-            </div>
-          }
-          <div>
-            <dt>Tecnologías</dt>
-            @for (technology of project.stack; track technology) {
-              <dd>
-                <a routerLink="/proyectos" [queryParams]="{ tecnologia: technology }">{{
-                  technology
-                }}</a>
-              </dd>
-            }
-          </div>
-        </dl>
-
-        <div class="text">
-          @for (section of project.sections; track section.heading) {
-            <section>
-              <h2>{{ section.heading }}</h2>
-              @for (paragraph of section.paragraphs; track $index) {
-                <p>{{ paragraph }}</p>
-              }
-              @if (section.items?.length) {
-                <ul>
-                  @for (item of section.items; track $index) {
-                    <li>{{ item }}</li>
-                  }
-                </ul>
-              }
-            </section>
-          }
-        </div>
-      </div>
-    </div>
-
-    @if (project.gallery?.length) {
-      <section class="wrap screens" aria-labelledby="gallery">
-        <h2 id="gallery">Pantallas</h2>
-        <div class="gallery">
-          @for (image of project.gallery; track image.src) {
-            <img
-              [style.--ratio]="image.width / image.height"
-              [src]="image.src"
-              [alt]="image.alt"
-              [width]="image.width"
-              [height]="image.height"
-              loading="lazy"
-            />
-          }
-        </div>
-      </section>
-    }
-
-    <nav class="around" aria-label="Otros proyectos">
-      @if (around().previous; as previous) {
-        <a
-          [routerLink]="['/proyectos', previous.slug]"
-          [style.--case]="previous.color"
-          [style.--case-ink]="ink(previous)"
-        >
-          <span>Anterior</span>
-          <strong>{{ previous.title }}</strong>
-        </a>
-      }
+        @if (around().next; as next) {
+          <a
+            [routerLink]="['/proyectos', next.slug]"
+            [style.--case]="next.color"
+            [style.--case-ink]="ink(next)"
+          >
+            <span>Siguiente</span>
+            <strong>{{ next.title }}</strong>
+          </a>
+        }
+      </nav>
+    } @else {
+      <app-project-case [project]="project" [listPage]="listPage()" />
       @if (around().next; as next) {
-        <a
-          [routerLink]="['/proyectos', next.slug]"
-          [style.--case]="next.color"
-          [style.--case-ink]="ink(next)"
-        >
-          <span>Siguiente</span>
-          <strong>{{ next.title }}</strong>
-        </a>
+        <app-project-next [next]="next" [previous]="around().previous!" />
       }
-    </nav>
+    }
   </article>
 } @else {
   <div class="wrap page">
     @if (projects()) {
-      <h1>Ese proyecto no está en la lista</h1>
-      <p class="lead">Puede haber cambiado de nombre o de dirección.</p>
-      <p><a class="button" routerLink="/proyectos">Ver todos los proyectos</a></p>
+      <app-dead-end>
+        <h1>Ese proyecto no está en la lista</h1>
+        <p class="lead">Puede haber cambiado de nombre o de dirección.</p>
+        <p><a class="button" routerLink="/proyectos">Ver todos los proyectos</a></p>
+      </app-dead-end>
     } @else {
+      <app-dark-screen />
       <h1>Proyecto</h1>
       <app-load-error />
     }

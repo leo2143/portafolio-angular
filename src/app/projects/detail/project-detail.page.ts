@@ -1,16 +1,20 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { DarkScreen } from '../../layout/dark-screen';
+import { DeadEnd } from '../../layout/dead-end';
 import { ModeService } from '../../mode/mode.service';
-import { LinkIcon } from '../link-icon';
 import { LoadError } from '../load-error';
 import { Project } from '../project';
 import { MAX_SHOWN, neighbours } from '../project-queries';
 import { projectInk } from '../readable-ink';
+import { ProjectCase } from './project-case';
+import { ProjectManga } from './project-manga';
+import { ProjectNext } from './project-next';
 
 @Component({
   selector: 'app-project-detail-page',
-  imports: [RouterLink, LinkIcon, LoadError],
+  imports: [RouterLink, LoadError, DarkScreen, DeadEnd, ProjectCase, ProjectManga, ProjectNext],
   templateUrl: './project-detail.page.html',
   styleUrl: './project-detail.page.css',
 })
@@ -32,15 +36,6 @@ export class ProjectDetailPage {
     const index = this.projects()?.findIndex((project) => project.slug === this.slug()) ?? 0;
     return index < MAX_SHOWN ? null : Math.floor(index / MAX_SHOWN) + 1;
   });
-  /** What can be opened and used comes first, then the source code. */
-  protected readonly linkGroups = computed(() => {
-    const links = this.project()?.links ?? [];
-    return [
-      links.filter((link) => link.type !== 'code'),
-      links.filter((link) => link.type === 'code'),
-    ].filter((group) => group.length);
-  });
-
   constructor() {
     effect(() => {
       const project = this.project();

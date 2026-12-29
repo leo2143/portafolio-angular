@@ -1,0 +1,83 @@
+@let project = this.project();
+<header>
+  <div class="wrap head">
+    <div>
+      <a class="back" routerLink="/proyectos" [queryParams]="{ pagina: listPage() }"
+        >Volver a todos los proyectos</a
+      >
+      <h1>{{ project.title }}</h1>
+      <p class="lead">
+        {{ project.casualSummary || project.summary }}
+      </p>
+      <app-project-links [links]="project.links" />
+    </div>
+    @if (project.cover; as cover) {
+      <img
+        [src]="cover.src"
+        [alt]="cover.alt"
+        [width]="cover.width"
+        [height]="cover.height"
+        [style.view-transition-name]="'cover-' + project.slug"
+      />
+    }
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap body">
+    @for (section of project.sections; track section.heading) {
+      <section class="panel" [class.opening]="$first" [class.right]="$even && !$first">
+        <div class="art"></div>
+        <h2>{{ section.heading }}</h2>
+        <div>
+          @for (paragraph of section.paragraphs; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+          @if (section.items?.length) {
+            <ul>
+              @for (item of section.items; track $index) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+        </div>
+      </section>
+      @if ($first && screens().stage.length) {
+        <div class="stage panel">
+          <div class="art"></div>
+          @for (image of screens().stage; track image.src) {
+            <img
+              [class.phone]="image.height > image.width"
+              [src]="image.src"
+              [alt]="image.alt"
+              [width]="image.width"
+              [height]="image.height"
+            />
+          }
+        </div>
+      }
+    }
+    <div class="facts panel" [class.right]="project.sections.length % 2 === 0">
+      <div class="art"></div>
+      <app-project-facts [project]="project" />
+    </div>
+  </div>
+</div>
+
+@if (screens().rest.length) {
+  <section class="wrap screens" aria-labelledby="gallery">
+    <h2 id="gallery">Pantallas</h2>
+    <div class="gallery">
+      @for (image of screens().rest; track image.src) {
+        <img
+          [style.--ratio]="image.width / image.height"
+          [src]="image.src"
+          [alt]="image.alt"
+          [width]="image.width"
+          [height]="image.height"
+          loading="lazy"
+        />
+      }
+    </div>
+  </section>
+}

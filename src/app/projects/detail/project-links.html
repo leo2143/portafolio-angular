@@ -1,0 +1,21 @@
+<div class="links">
+  @for (group of groups(); track $index) {
+    <ul>
+      @for (link of group; track link.url) {
+        <li>
+          <a
+            class="button"
+            [class.live]="link.type === 'site'"
+            [href]="link.url"
+            target="_blank"
+            rel="noopener"
+          >
+            <app-link-icon [type]="link.type" />
+            {{ link.label }}
+            <span class="visually-hidden">(se abre en otra pestaña)</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

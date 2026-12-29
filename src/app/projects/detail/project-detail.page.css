@@ -1,128 +1,4 @@
-header {
-  overflow: clip;
-  background: var(--case);
-  color: var(--case-ink);
-  --focus: var(--case-ink);
-}
-.head {
-  display: grid;
-  gap: 2rem 4rem;
-  padding-block: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
-}
-.back {
-  display: inline-block;
-  margin-bottom: clamp(1.5rem, 5vw, 4rem);
-  padding-block: 0.5rem;
-}
-h1 {
-  text-wrap: balance;
-}
-header h1 {
-  color: inherit;
-  font-size: clamp(2.5rem, 9vw, 8.5rem);
-  font-stretch: 100%;
-  overflow-wrap: break-word;
-  animation: widen 1s var(--spin);
-}
-.links,
-.links ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.links {
-  margin-top: 2rem;
-}
-.links ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Filled opens the project itself; outlined goes to its code or design. */
-.links .button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.7rem 1rem;
-  border: 2px solid var(--case-ink);
-  background: none;
-  color: var(--case-ink);
-}
-.links .button:hover {
-  padding-inline: 0.75rem;
-}
-.links .live {
-  background: var(--case-ink);
-  color: var(--case);
-}
-
-.head img {
-  width: 100%;
-  height: auto;
-}
-
-.body {
-  display: grid;
-  gap: 2.5rem 5rem;
-  padding-block: clamp(3.5rem, 7vw, 6rem);
-}
-dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 3rem;
-  margin: 0;
-}
-dt {
-  margin-bottom: 0.15rem;
-  color: var(--heading);
-  font-weight: 700;
-}
-dd {
-  margin: 0;
-}
-.text section + section {
-  margin-top: 3rem;
-}
-h2 {
-  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
-  font-stretch: 90%;
-}
-.text h2 {
-  margin-bottom: 0.8rem;
-}
-.text p,
-.text ul {
-  max-width: 62ch;
-  margin: 0 0 1rem;
-  font-size: 1.1rem;
-}
-.text ul {
-  padding-left: 1.2em;
-}
-.text li + li {
-  margin-top: 0.35rem;
-}
-
-.screens {
-  padding-block: clamp(3.5rem, 7vw, 6rem);
-}
-.gallery {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-/* Rows keep one height: each image takes width by its own proportions, uncropped. */
-.gallery img {
-  flex: var(--ratio) 1 calc(var(--ratio) * 20rem);
-  width: 0;
-  max-width: min(100%, calc(var(--ratio) * 42rem));
-  height: auto;
-  aspect-ratio: var(--ratio);
-}
-
+/* Informal mode. */
 .around {
   display: grid;
 }
@@ -130,6 +6,7 @@ h2 {
   padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.1rem, 4.4vw, 4rem);
   background: var(--case);
   color: var(--case-ink);
+  border-block: 5px solid var(--ink);
   text-decoration: none;
   --focus: var(--case-ink);
 }
@@ -153,30 +30,7 @@ h2 {
 .around a:hover strong {
   font-stretch: 95%;
 }
-
-:host-context([data-mode='casual']) .head img,
-:host-context([data-mode='casual']) .gallery img {
-  border: 5px solid var(--ink);
-}
-:host-context([data-mode='casual']) header,
-:host-context([data-mode='casual']) .around a {
-  border-block: 5px solid var(--ink);
-}
-
 @media (min-width: 900px) {
-  .head {
-    grid-template-columns: 1.1fr 1fr;
-    align-items: end;
-  }
-  header h1 {
-    font-size: clamp(3rem, 5.4vw, 5.6rem);
-  }
-  .body {
-    grid-template-columns: 220px minmax(0, 1fr);
-  }
-  dl {
-    flex-direction: column;
-  }
   .around {
     grid-template-columns: 1fr 1fr;
   }
