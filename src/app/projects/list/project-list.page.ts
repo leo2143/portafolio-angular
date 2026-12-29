@@ -1,17 +1,18 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { DarkScreen } from '../../layout/dark-screen';
 import { ModeService } from '../../mode/mode.service';
 import { LoadError } from '../load-error';
 import { Project } from '../project';
-import { ProjectPoster } from '../project-poster';
 import { filterProjects, MAX_SHOWN, paginate, tally } from '../project-queries';
-import { projectInk } from '../readable-ink';
+import { ProjectGallery } from './project-gallery';
+import { ProjectStrips } from './project-strips';
 
 @Component({
   selector: 'app-project-list-page',
-  imports: [RouterLink, ProjectPoster, LoadError],
+  imports: [RouterLink, LoadError, DarkScreen, ProjectGallery, ProjectStrips],
   templateUrl: './project-list.page.html',
-  styleUrl: './project-list.page.css',
+  styleUrls: ['./project-list.page.css', './project-list.formal.css'],
 })
 export class ProjectListPage {
   /** From the route resolver. */
@@ -23,7 +24,6 @@ export class ProjectListPage {
 
   private readonly router = inject(Router);
   protected readonly mode = inject(ModeService);
-  protected readonly ink = projectInk;
 
   private readonly all = computed(() => this.projects() ?? []);
   protected readonly kinds = computed(() => tally(this.all().map((project) => project.kind)));
@@ -49,12 +49,6 @@ export class ProjectListPage {
     return first === last ? `${first} de ${total}` : `${first} a ${last} de ${total} proyectos`;
   });
   protected readonly total = computed(() => this.all().length);
-
-  /** Slug of the last row pointed at or focused. */
-  protected readonly pointed = signal<string | undefined>(undefined);
-  protected readonly shown = computed(
-    () => this.visible().find((project) => project.slug === this.pointed()) ?? this.visible().at(0),
-  );
 
   protected filterByTechnology(tecnologia: string): void {
     this.router.navigate([], {

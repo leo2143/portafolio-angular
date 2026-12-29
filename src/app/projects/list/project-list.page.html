@@ -37,41 +37,18 @@
 
       <p class="visually-hidden" role="status">{{ range() }}</p>
     } @else {
+      <app-dark-screen />
       <app-load-error />
     }
   </div>
 
   @if (visible().length) {
-    <div class="stage">
-      <ul #list tabindex="-1">
-        @for (project of visible(); track project.slug) {
-          <li
-            [class.shown]="project === shown()"
-            [style.--case]="project.color"
-            [style.--case-ink]="ink(project)"
-            (mouseenter)="pointed.set(project.slug)"
-            (focusin)="pointed.set(project.slug)"
-          >
-            <div class="wrap row">
-              <app-project-poster class="cover" [project]="project" [lazy]="$index > 1" />
-              <h2>
-                <a [routerLink]="['/proyectos', project.slug]">{{ project.title }}</a>
-              </h2>
-              <p>{{ (mode.casual() && project.casualSummary) || project.summary }}</p>
-            </div>
-          </li>
-        }
-      </ul>
-      <div class="wrap window" aria-hidden="true">
-        @for (project of [shown()!]; track project.slug) {
-          <app-project-poster
-            [project]="project"
-            [style.--case]="project.color"
-            [style.--case-ink]="ink(project)"
-            [style.view-transition-name]="'cover-' + project.slug"
-          />
-        }
-      </div>
+    <div #list tabindex="-1" class="results">
+      @if (mode.casual()) {
+        <app-project-strips [projects]="visible()" />
+      } @else {
+        <app-project-gallery [projects]="visible()" />
+      }
     </div>
     @if (pages().length > 1) {
       <nav class="wrap pager" aria-label="Páginas de proyectos">

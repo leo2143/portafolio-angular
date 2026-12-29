@@ -54,6 +54,13 @@
   }
 }
 
+/* How far a cover is cut open, from 0 to 1. See project-cut.ts. */
+@property --cut {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 /* Informal mode: ink on the cream paper of a manga page. */
 :root[data-mode='casual'] {
   --bg: var(--cream);

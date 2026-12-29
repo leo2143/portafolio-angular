@@ -43,113 +43,14 @@ select {
   font: inherit;
 }
 
-.stage {
-  position: relative;
-}
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-li {
-  position: relative;
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-}
-.row {
-  padding-block: clamp(0.8rem, 1.3vw, 1.2rem);
-}
-h2 {
-  color: inherit;
-  font-size: clamp(1.7rem, 3.9vw, 3.9rem);
-  font-weight: 800;
-  font-stretch: 70%;
-  letter-spacing: -0.005em;
-  transition: font-stretch 0.5s var(--spin);
-}
-h2 a {
-  text-decoration: none;
-}
-/* The whole row is clickable through the title link. */
-h2 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-h2 a:focus-visible {
-  outline: none;
-}
-li:has(a:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: -8px;
-}
 p {
   max-width: 60ch;
   margin: 0.4rem 0 0;
   line-height: 1.4;
 }
-.window {
-  display: none;
-}
-.cover {
-  height: auto;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 1rem;
-}
-
-/* With room beside the list, one window shows the row being pointed at. */
-@media (min-width: 1000px) {
-  .cover {
-    display: none;
-  }
-  h2,
-  p {
-    max-width: 55%;
-  }
-  li.shown {
-    background: var(--case);
-    color: var(--case-ink);
-    --focus: var(--case-ink);
-  }
-  .shown h2 {
-    font-stretch: 96%;
-  }
-  .window {
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .window app-project-poster {
-    position: sticky;
-    top: calc(50vh - 13vw);
-    width: min(38vw, 620px);
-    height: auto;
-    aspect-ratio: 16 / 10;
-    margin: 1.2rem 0 1.2rem auto;
-    animation: unroll 0.5s var(--spin);
-  }
-}
-@keyframes unroll {
-  from {
-    clip-path: inset(0 0 100%);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-@media (max-width: 999px) {
-  li + li {
-    margin-top: 1.75rem;
-  }
-  h2 {
-    font-stretch: 85%;
-  }
-}
 
 /* Five rows at a time: the rest are one step away. */
-ul:focus {
+.results:focus {
   outline: none;
 }
 .pager {
@@ -191,9 +92,4 @@ ul:focus {
 .empty img {
   width: 200px;
   height: auto;
-}
-
-:host-context([data-mode='casual']) .window app-project-poster,
-:host-context([data-mode='casual']) .cover {
-  border: 5px solid var(--ink);
 }
