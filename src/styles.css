@@ -339,7 +339,8 @@ main:focus {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    /* Not a tiny duration: that would turn on a transition of every property of every element. */
+    transition-duration: 0s !important;
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;

@@ -112,6 +112,30 @@ import { ModeService } from './mode.service';
       outline: 3px solid var(--focus);
       outline-offset: 4px;
     }
+    /* Professional: the same choice on a rail of dark glass. */
+    :host-context(:root:not([data-mode='casual'])) {
+      & fieldset {
+        height: 100%;
+        border: 0;
+      }
+      & fieldset::before {
+        inset-block: 5px;
+        left: 5px;
+        border-radius: 99px;
+      }
+      & span {
+        min-height: 46px;
+        padding-inline: 1rem 1.2rem;
+        border-radius: 99px;
+        font-weight: 600;
+        font-stretch: 100%;
+        letter-spacing: -0.01em;
+      }
+      & svg {
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+    }
     @media (max-width: 430px) {
       span {
         gap: 0.35rem;

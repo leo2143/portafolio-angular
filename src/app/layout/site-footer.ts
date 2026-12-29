@@ -28,6 +28,10 @@ import { ModeService } from '../mode/mode.service';
     p {
       margin: 0;
     }
+    :host-context(:root:not([data-mode='casual'])) footer {
+      padding-block: 1.5rem 3rem;
+      font-size: 0.9rem;
+    }
   `,
 })
 export class SiteFooter {
