@@ -16,6 +16,8 @@ Se abre en `http://localhost:4200`. Con npm 10.9.9, `npm install` sin esa opció
 | `npm test`      | Corre los tests                                      |
 | `npm run build` | Genera la versión de producción en `dist/portafolio` |
 
+Los estilos se publican sin comprimir (`styles.minify` en `angular.json`): comprimidos, Angular 21.2 no reconoce el nombre de las animaciones que están dentro de dos reglas (`@supports` y `@media`) y esas animaciones no corren en producción.
+
 ## Animaciones del Segador
 
 `src/app/reaper` reproduce las hojas de dibujos `public/soulsito/reaper-*.webp`: reposo y saludo en la portada, guadañazo al pasar al modo informal, rockero al elegir una playlist y asomado en Contacto. Las medidas, filas, columnas y duración de cada hoja están en `CLIPS`, en `reaper-clip.ts`. Con movimiento reducido se muestra un solo dibujo y no hay guadañazo.
